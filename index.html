@@ -106,6 +106,14 @@
         <section id="artistEndScreen" class="panel artist-view hidden" aria-labelledby="artistEndTitle"><div class="panel-content center"><span id="artistEndBadge" class="badge success">QUIZ ARTISTE TERMINÉ</span><h2 id="artistEndTitle">Quiz terminé !</h2><p id="artistFinalScore" class="artist-final-score"></p><div class="end-actions"><button id="restartArtistButton" class="primary-btn" type="button">Rejouer ce quiz</button><button id="artistDirectoryButton" class="ghost-btn" type="button">Retour aux artistes</button></div></div></section>
       </main>
     </div>
+    <script>
+window.QMProgress=(()=>{const runs=new WeakMap();return {
+reset(el){if(!el)return;runs.set(el,0);el.parentElement.querySelector('.qm-combo')?.remove();},
+answer(el,ok){if(!el)return;const n=ok?(runs.get(el)||0)+1:0;runs.set(el,n);el.parentElement.querySelector('.qm-combo')?.remove();if(n>=3){const b=document.createElement('span');b.className='qm-combo';b.setAttribute('role','status');b.textContent='🔥 COMBO x'+n;el.after(b);}},
+record(el,key,score){if(!el)return;el.parentElement.querySelector('.qm-record')?.remove();const b=document.createElement('p');b.className='qm-record';try{const k='quizzmu.record.v1.'+key;const raw=localStorage.getItem(k);const old=raw===null?null:Number(raw);const best=Math.max(old||0,score);localStorage.setItem(k,String(best));b.textContent=(old===null||score>old?'🏆 Nouveau record ! · ':'')+'Record personnel : '+best+' / 100';}catch{b.textContent='Record indisponible sur ce navigateur.';}el.after(b);}
+};})();
+</script>
+<style>.qm-combo{display:inline-block;color:#ffb65c;font-weight:800;white-space:nowrap;animation:qm-combo-pop .35s ease-out}.qm-record{color:#d8b4fe;font-weight:700;margin:12px 0 20px;text-align:center}@keyframes qm-combo-pop{0%{transform:scale(.7);opacity:0}65%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}@media(prefers-reduced-motion:reduce){.qm-combo{animation:none}}</style>
     <script src="quiz-timer.js"></script>
     <script>
       /* Réactions légères communes à tous les quiz QUIZZMU. */
@@ -240,14 +248,14 @@
         };
       })();
     </script>
-    <script src="artist-quiz.js?v=20261124score100"></script>
-    <script src="rihanna-quiz.js?v=20261124score100"></script>
-    <script src="new-artist-quizzes.js?v=20261124score100"></script>
+    <script src="artist-quiz.js?v=20261128records"></script>
+    <script src="rihanna-quiz.js?v=20261128records"></script>
+    <script src="new-artist-quizzes.js?v=20261128records"></script>
     <script src="navigation.js?v=20261124score100"></script>
-    <script src="afro-deezer.js?v=20261124score100"></script>
-    <script src="variete-deezer.js?v=20261124score100"></script>
+    <script src="afro-deezer.js?v=20261128records"></script>
+    <script src="variete-deezer.js?v=20261128records"></script>
     <script src="genre-free-tracks.js"></script>
-    <script src="genre-answer-options.js?v=20261124flexibleanswers"></script>
+    <script src="genre-answer-options.js?v=20261128records"></script>
     <script src="genre-setup.js?v=20261123"></script>
     <script src="ambient.js?v=20261124wavefade"></script>
   </body>
