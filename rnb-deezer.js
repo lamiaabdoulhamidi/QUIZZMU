@@ -222,6 +222,7 @@
     }));
     currentIndex = 0;
     score = 0;
+    window.QMProgress?.reset(scoreBadge);
     answered = false;
     finalArea.classList.add("hidden");
     playArea.classList.remove("hidden");
@@ -283,6 +284,7 @@
     const correct = normalize(selectedOption.title) === normalize(question.title);
     stopAudio();
     if (correct) score += 10;
+    window.QMProgress?.answer(scoreBadge,correct);
     selectedButton.classList.add(correct ? "correct" : "incorrect");
     choices.querySelectorAll("button").forEach((button) => {
       button.disabled = true;
@@ -298,6 +300,7 @@
 
   function passQuestion(timedOut = false) {
     if (answered) return;
+    window.QMProgress?.answer(scoreBadge,false);
     answered = true;
     quizTimer.stop();
     stopAudio();
@@ -334,6 +337,7 @@
     finalArea.classList.remove("hidden");
     rnbScreen.querySelector("#rnbFinalTitle").textContent = `Niveau ${LEVEL_LABELS[selectedLevel]} terminé`;
     rnbScreen.querySelector("#rnbFinalScore").textContent = `Ton score final : ${score} / 100 points.`;
+    window.QMProgress?.record(rnbScreen.querySelector("#rnbFinalScore"),"rnb:qcm:"+selectedLevel,score);
   }
 
   function showRnbScreen() {
