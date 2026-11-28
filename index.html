@@ -109,7 +109,7 @@
     <script>
 window.QMProgress=(()=>{const runs=new WeakMap();return {
 reset(el){if(!el)return;runs.set(el,0);document.querySelector('.qm-combo')?.remove();},
-answer(el,ok){if(!el)return;const n=ok?(runs.get(el)||0)+1:0;runs.set(el,n);document.querySelector('.qm-combo')?.remove();if(n>=3){const b=document.createElement('span');b.className='qm-combo';b.setAttribute('role','status');b.textContent='COMBO x'+n;document.body.appendChild(b);setTimeout(()=>b.remove(),1000);}},
+answer(el,ok){},
 record(el,key,score){if(!el)return;el.parentElement.querySelector('.qm-record')?.remove();const b=document.createElement('p');b.className='qm-record';try{const k='quizzmu.record.v1.'+key;const raw=localStorage.getItem(k);const old=raw===null?null:Number(raw);const best=Math.max(old||0,score);localStorage.setItem(k,String(best));b.textContent=(old===null||score>old?'🏆 Nouveau record ! · ':'')+'Record personnel : '+best+' / 100';}catch{b.textContent='Record indisponible sur ce navigateur.';}el.after(b);}
 };})();
 </script>
