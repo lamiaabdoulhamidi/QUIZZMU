@@ -307,6 +307,330 @@
       ]
     }
   ]
+},
+{
+  "id": "mPokora",
+  "name": "M. Pokora",
+  "songs": [
+    "Elle me contrôle",
+    "Juste une photo de toi",
+    "À nos actes manqués",
+    "Les Planètes",
+    "On est là",
+    "Tombé"
+  ],
+  "culture": [
+    {
+      "prompt": "Quel est son vrai prénom ?",
+      "title": "Matthieu",
+      "answers": [
+        "Matthieu",
+        "Marc",
+        "Maxime",
+        "Mathis"
+      ]
+    },
+    {
+      "prompt": "Dans quel groupe a-t-il débuté ?",
+      "title": "Linkup",
+      "answers": [
+        "Linkup",
+        "Tragédie",
+        "Whatfor",
+        "Kyo"
+      ]
+    },
+    {
+      "prompt": "Dans quelle comédie musicale a-t-il joué en 2013 ?",
+      "title": "Robin des Bois",
+      "answers": [
+        "Robin des Bois",
+        "Le Roi Soleil",
+        "Les Dix Commandements",
+        "Mozart, l'opéra rock"
+      ]
+    },
+    {
+      "prompt": "Dans quelle ville est-il né ?",
+      "title": "Strasbourg",
+      "answers": [
+        "Strasbourg",
+        "Paris",
+        "Lille",
+        "Lyon"
+      ]
+    }
+  ]
+},
+{
+  "id": "gims",
+  "name": "Gims",
+  "songs": [
+    "Bella",
+    "J'me tire",
+    "Sapés comme jamais",
+    "Est-ce que tu m'aimes ?",
+    "La même",
+    "Spider"
+  ],
+  "culture": [
+    {
+      "prompt": "De quel groupe Gims faisait-il partie ?",
+      "title": "Sexion d'Assaut",
+      "answers": [
+        "Sexion d'Assaut",
+        "113",
+        "IAM",
+        "Sniper"
+      ]
+    },
+    {
+      "prompt": "Quel est son premier album solo ?",
+      "title": "Subliminal",
+      "answers": [
+        "Subliminal",
+        "Mon cœur avait raison",
+        "Ceinture noire",
+        "Le Fléau"
+      ]
+    },
+    {
+      "prompt": "Quel chanteur est son frère ?",
+      "title": "Dadju",
+      "answers": [
+        "Dadju",
+        "Black M",
+        "Soprano",
+        "Lartiste"
+      ]
+    },
+    {
+      "prompt": "Dans quelle ville est-il né ?",
+      "title": "Kinshasa",
+      "answers": [
+        "Kinshasa",
+        "Dakar",
+        "Paris",
+        "Abidjan"
+      ]
+    }
+  ]
+},
+{
+  "id": "chrisBrown",
+  "name": "Chris Brown",
+  "songs": [
+    "Run It!",
+    "With You",
+    "Forever",
+    "No Air",
+    "Under the Influence",
+    "Take You Down"
+  ],
+  "culture": [
+    {
+      "prompt": "Quel est le titre de son premier album studio ?",
+      "title": "Chris Brown",
+      "answers": [
+        "Chris Brown",
+        "Exclusive",
+        "F.A.M.E.",
+        "Fortune"
+      ]
+    },
+    {
+      "prompt": "Avec quelle chanteuse interprète-t-il No Air ?",
+      "title": "Jordin Sparks",
+      "answers": [
+        "Jordin Sparks",
+        "Rihanna",
+        "Ciara",
+        "Beyoncé"
+      ]
+    },
+    {
+      "prompt": "Dans quel État américain est-il né ?",
+      "title": "Virginie",
+      "answers": [
+        "Virginie",
+        "Texas",
+        "Floride",
+        "Californie"
+      ]
+    },
+    {
+      "prompt": "Quel album a remporté le Grammy du meilleur album R&B en 2012 ?",
+      "title": "F.A.M.E.",
+      "answers": [
+        "F.A.M.E.",
+        "Exclusive",
+        "Fortune",
+        "X"
+      ]
+    }
+  ]
+},
+{
+  "id": "nickiMinaj",
+  "name": "Nicki Minaj",
+  "songs": [
+    "Super Bass",
+    "Starships",
+    "Anaconda",
+    "Moment 4 Life",
+    "Chun-Li",
+    "Super Freaky Girl"
+  ],
+  "culture": [
+    {
+      "prompt": "Quel est son premier album studio ?",
+      "title": "Pink Friday",
+      "answers": [
+        "Pink Friday",
+        "Queen",
+        "The Pinkprint",
+        "Pink Friday 2"
+      ]
+    },
+    {
+      "prompt": "Dans quel pays est-elle née ?",
+      "title": "Trinité-et-Tobago",
+      "answers": [
+        "Trinité-et-Tobago",
+        "États-Unis",
+        "Jamaïque",
+        "Barbade"
+      ]
+    },
+    {
+      "prompt": "Quel rappeur figure sur Moment 4 Life ?",
+      "title": "Drake",
+      "answers": [
+        "Drake",
+        "Eminem",
+        "Jay-Z",
+        "Kanye West"
+      ]
+    },
+    {
+      "prompt": "Comment appelle-t-on ses fans ?",
+      "title": "Barbz",
+      "answers": [
+        "Barbz",
+        "BeyHive",
+        "Swifties",
+        "Little Monsters"
+      ]
+    }
+  ]
+},
+{
+  "id": "tupac",
+  "name": "2Pac",
+  "songs": [
+    "California Love",
+    "Changes",
+    "Dear Mama",
+    "Keep Ya Head Up",
+    "Hit 'Em Up",
+    "Hail Mary"
+  ],
+  "culture": [
+    {
+      "prompt": "Quel est son prénom de naissance ?",
+      "title": "Lesane",
+      "answers": [
+        "Lesane",
+        "Andre",
+        "Christopher",
+        "Calvin"
+      ]
+    },
+    {
+      "prompt": "Quel rappeur participe à California Love ?",
+      "title": "Dr. Dre",
+      "answers": [
+        "Dr. Dre",
+        "Nas",
+        "Jay-Z",
+        "Ice Cube"
+      ]
+    },
+    {
+      "prompt": "Quel album est sorti en 1996 ?",
+      "title": "All Eyez on Me",
+      "answers": [
+        "All Eyez on Me",
+        "Me Against the World",
+        "Strictly 4 My N.I.G.G.A.Z.",
+        "2Pacalypse Now"
+      ]
+    },
+    {
+      "prompt": "Quel était son autre nom de scène ?",
+      "title": "Makaveli",
+      "answers": [
+        "Makaveli",
+        "Slim Shady",
+        "Biggie",
+        "Snoop Lion"
+      ]
+    }
+  ]
+},
+{
+  "id": "burnaBoy",
+  "name": "Burna Boy",
+  "songs": [
+    "Last Last",
+    "On the Low",
+    "Ye",
+    "Anybody",
+    "City Boys",
+    "Gbona"
+  ],
+  "culture": [
+    {
+      "prompt": "De quel pays vient Burna Boy ?",
+      "title": "Nigeria",
+      "answers": [
+        "Nigeria",
+        "Ghana",
+        "Sénégal",
+        "Kenya"
+      ]
+    },
+    {
+      "prompt": "Quel album a remporté un Grammy en 2021 ?",
+      "title": "Twice as Tall",
+      "answers": [
+        "Twice as Tall",
+        "African Giant",
+        "Love, Damini",
+        "Outside"
+      ]
+    },
+    {
+      "prompt": "Quel est son prénom ?",
+      "title": "Damini",
+      "answers": [
+        "Damini",
+        "David",
+        "Ayodeji",
+        "Divine"
+      ]
+    },
+    {
+      "prompt": "Quel titre de Toni Braxton est samplé dans Last Last ?",
+      "title": "He Wasn't Man Enough",
+      "answers": [
+        "He Wasn't Man Enough",
+        "Un-Break My Heart",
+        "Breathe Again",
+        "You're Makin' Me High"
+      ]
+    }
+  ]
 }
   ];
   const API_TIMEOUT_MS = 10000;
