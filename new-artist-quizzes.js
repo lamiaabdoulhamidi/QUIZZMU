@@ -37,7 +37,277 @@
         { prompt: "Quel auteur-compositeur a écrit « Quelque chose de Tennessee » pour Johnny Hallyday ?", title: "Michel Berger", answers: ["Michel Berger", "Jean-Jacques Goldman", "Pascal Obispo", "Serge Gainsbourg"] },
         { prompt: "Quelle chanson de Johnny Hallyday est une adaptation française de « The House of the Rising Sun » ?", title: "Le Pénitencier", answers: ["Le Pénitencier", "Noir c'est noir", "Retiens la nuit", "Les Portes du pénitencier"] }
       ]
+    },
+{
+  "id": "edithPiaf",
+  "name": "Édith Piaf",
+  "songs": [
+    "La Vie en rose",
+    "Non, je ne regrette rien",
+    "Hymne à l'amour",
+    "Milord",
+    "Padam Padam",
+    "La Foule"
+  ],
+  "culture": [
+    {
+      "prompt": "Quel était le surnom d'Édith Piaf ?",
+      "title": "La Môme",
+      "answers": [
+        "La Môme",
+        "La Dame de fer",
+        "La Reine de la nuit",
+        "La Grande Sophie"
+      ]
+    },
+    {
+      "prompt": "Quel boxeur a partagé la vie d'Édith Piaf ?",
+      "title": "Marcel Cerdan",
+      "answers": [
+        "Marcel Cerdan",
+        "Georges Carpentier",
+        "Marcel Thil",
+        "Jean-Claude Bouttier"
+      ]
+    },
+    {
+      "prompt": "Qui incarne Édith Piaf dans le film La Môme ?",
+      "title": "Marion Cotillard",
+      "answers": [
+        "Marion Cotillard",
+        "Audrey Tautou",
+        "Juliette Binoche",
+        "Sophie Marceau"
+      ]
+    },
+    {
+      "prompt": "Dans quelle ville Édith Piaf est-elle née ?",
+      "title": "Paris",
+      "answers": [
+        "Paris",
+        "Nice",
+        "Lyon",
+        "Marseille"
+      ]
     }
+  ]
+},
+{
+  "id": "charlesAznavour",
+  "name": "Charles Aznavour",
+  "songs": [
+    "La Bohème",
+    "Emmenez-moi",
+    "Hier encore",
+    "For me formidable",
+    "Comme ils disent",
+    "She"
+  ],
+  "culture": [
+    {
+      "prompt": "De quelle origine étaient les parents de Charles Aznavour ?",
+      "title": "Arménienne",
+      "answers": [
+        "Arménienne",
+        "Italienne",
+        "Grecque",
+        "Espagnole"
+      ]
+    },
+    {
+      "prompt": "Quel quartier parisien est évoqué dans La Bohème ?",
+      "title": "Montmartre",
+      "answers": [
+        "Montmartre",
+        "Belleville",
+        "Montparnasse",
+        "Le Marais"
+      ]
+    },
+    {
+      "prompt": "En quelle année Charles Aznavour est-il né ?",
+      "title": "1924",
+      "answers": [
+        "1924",
+        "1934",
+        "1944",
+        "1914"
+      ]
+    },
+    {
+      "prompt": "Quelle chanteuse a contribué à lancer sa carrière ?",
+      "title": "Édith Piaf",
+      "answers": [
+        "Édith Piaf",
+        "Dalida",
+        "France Gall",
+        "Barbara"
+      ]
+    }
+  ]
+},
+{
+  "id": "ayaNakamura",
+  "name": "Aya Nakamura",
+  "songs": [
+    "Djadja",
+    "Copines",
+    "Pookie",
+    "Jolie nana",
+    "Doudou",
+    "Hypé"
+  ],
+  "culture": [
+    {
+      "prompt": "Dans quelle ville Aya Nakamura est-elle née ?",
+      "title": "Bamako",
+      "answers": [
+        "Bamako",
+        "Dakar",
+        "Abidjan",
+        "Paris"
+      ]
+    },
+    {
+      "prompt": "Quel est le titre de son premier album studio ?",
+      "title": "Journal intime",
+      "answers": [
+        "Journal intime",
+        "Nakamura",
+        "Aya",
+        "DNK"
+      ]
+    },
+    {
+      "prompt": "Avec quel rappeur chante-t-elle sur « Dégaine » ?",
+      "title": "Damso",
+      "answers": [
+        "Damso",
+        "Ninho",
+        "Jul",
+        "Booba"
+      ]
+    },
+    {
+      "prompt": "De quelle série vient son nom de scène Nakamura ?",
+      "title": "Heroes",
+      "answers": [
+        "Heroes",
+        "Lost",
+        "Glee",
+        "Empire"
+      ]
+    }
+  ]
+},
+{
+  "id": "ninho",
+  "name": "Ninho",
+  "songs": [
+    "Lettre à une femme",
+    "Jefe",
+    "La vie qu'on mène",
+    "Goutte d'eau",
+    "Maman ne le sait pas",
+    "Tout en Gucci"
+  ],
+  "culture": [
+    {
+      "prompt": "Quel est le prénom de Ninho ?",
+      "title": "William",
+      "answers": [
+        "William",
+        "Julien",
+        "Karim",
+        "David"
+      ]
+    },
+    {
+      "prompt": "Quel album de Ninho est sorti en 2019 ?",
+      "title": "Destin",
+      "answers": [
+        "Destin",
+        "Jefe",
+        "NI",
+        "Comme prévu"
+      ]
+    },
+    {
+      "prompt": "Avec quel rappeur Ninho chante-t-il sur « Maman ne le sait pas » ?",
+      "title": "Niska",
+      "answers": [
+        "Niska",
+        "Damso",
+        "SCH",
+        "Jul"
+      ]
+    },
+    {
+      "prompt": "Quel album de Ninho est sorti en 2021 ?",
+      "title": "Jefe",
+      "answers": [
+        "Jefe",
+        "Destin",
+        "NI",
+        "Comme prévu"
+      ]
+    }
+  ]
+},
+{
+  "id": "jul",
+  "name": "Jul",
+  "songs": [
+    "Tchikita",
+    "Wesh alors",
+    "J'oublie tout",
+    "Ma jolie",
+    "On m'appelle l'ovni",
+    "Bande organisée"
+  ],
+  "culture": [
+    {
+      "prompt": "À quelle ville Jul est-il particulièrement associé ?",
+      "title": "Marseille",
+      "answers": [
+        "Marseille",
+        "Paris",
+        "Lyon",
+        "Toulouse"
+      ]
+    },
+    {
+      "prompt": "Quel est le nom de son label indépendant ?",
+      "title": "D'or et de platine",
+      "answers": [
+        "D'or et de platine",
+        "92i",
+        "Millenium",
+        "Wati B"
+      ]
+    },
+    {
+      "prompt": "Quel projet collectif contient « Bande organisée » ?",
+      "title": "13 Organisé",
+      "answers": [
+        "13 Organisé",
+        "Classico organisé",
+        "Le Classico",
+        "L'Apogée"
+      ]
+    },
+    {
+      "prompt": "Quel est le prénom de Jul ?",
+      "title": "Julien",
+      "answers": [
+        "Julien",
+        "Jonathan",
+        "Jules",
+        "Jordan"
+      ]
+    }
+  ]
+}
   ];
   const API_TIMEOUT_MS = 10000;
   const artistStart = document.getElementById("artistStartScreen");
