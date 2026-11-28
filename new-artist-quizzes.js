@@ -221,6 +221,7 @@
       stopAudio();
       const correct = !wasPassed && normalize(selectedAnswer) === normalize(question.title);
       if (correct) score += 10;
+      window.QMProgress?.answer(game.querySelector("[data-score]"),correct);
       choices.querySelectorAll("button").forEach((button) => {
         button.disabled = true;
         if (normalize(button.textContent) === normalize(question.title)) button.classList.add("correct");
@@ -248,6 +249,7 @@
       runQuestions = shuffle(questions);
       currentIndex = 0;
       score = 0;
+      window.QMProgress?.reset(game.querySelector("[data-score]"));
       answered = false;
       artistStart.classList.add("hidden");
       end.classList.add("hidden");
@@ -263,6 +265,7 @@
       artistStart.classList.add("hidden");
       end.classList.remove("hidden");
       end.querySelector("[data-final-score]").textContent = `Ton score : ${score} / 100`;
+    window.QMProgress?.record(end.querySelector("[data-final-score]"),"artist:"+artist.name,score);
     }
     function leaveToDirectory() {
     quizTimer.stop();
