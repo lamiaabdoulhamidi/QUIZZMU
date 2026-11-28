@@ -197,6 +197,7 @@
     stopArtistAudio();
     currentIndex = 0;
     score = 0;
+    window.QMProgress?.reset(scoreBadge);
     startScreen.classList.add("hidden");
     endScreen.classList.add("hidden");
     gameScreen.classList.remove("hidden");
@@ -272,6 +273,7 @@
     const question = getArtistQuestions()[currentIndex];
     const correct = normalize(selectedAnswer) === normalize(question.title);
     if (correct) score += 10;
+    window.QMProgress?.answer(scoreBadge,correct);
     if (question.type === "blindtest") audio.pause();
     if (selectedButton) {
       selectedButton.setAttribute("aria-pressed", "true");
@@ -303,6 +305,7 @@
     endTitle.textContent = `Quiz ${artistCatalog[currentArtistId].name} terminé !`;
     endBadge.textContent = `Spécial ${artistCatalog[currentArtistId].name}`;
     finalScore.textContent = `Ton score : ${score} / 100`;
+    window.QMProgress?.record(finalScore,"artist:"+currentArtistId,score);
   }
 
   playButton.addEventListener("click", async () => {
