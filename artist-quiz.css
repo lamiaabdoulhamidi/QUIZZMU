@@ -50,3 +50,19 @@
   .artist-next-row { justify-content: stretch; }
   .artist-next-row .primary-btn { width: 100%; }
 }
+
+
+/* Pochette Deezer affichée après la révélation d'une réponse QCM artiste. */
+.artist-album-art {
+  display: flex;
+  justify-content: center;
+  margin: 16px 0 2px;
+}
+.artist-album-art img {
+  display: block;
+  width: min(180px, 52vw);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgba(0,0,0,.16);
+}
