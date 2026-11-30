@@ -228,3 +228,10 @@ body.quizzmu-results-mode .genre-free-final { background:transparent; }
   .genre-free-panel .genre-free-send { width:52px; min-height:52px; }
   .genre-free-panel .genre-free-actions { gap:12px; }
 }
+
+/* Même révélation sans bloc pour les QCM et réponses libres de tous les genres. */
+.genre-answer-reveal { display:flex; align-items:center; justify-content:center; gap:16px; width:min(100%,520px); margin:12px auto 18px; padding:0; border:0; border-radius:0; background:transparent; }
+.genre-answer-reveal .genre-free-feedback, .genre-answer-reveal .rnb-answer-feedback, .genre-answer-reveal .afro-answer-feedback, .genre-answer-reveal .variete-answer-feedback { flex:1 1 auto; min-width:0; margin:0; text-align:left; }
+.genre-answer-cover { flex:0 0 110px; width:110px; height:110px; margin:0; overflow:hidden; border-radius:12px; box-shadow:0 5px 16px rgba(0,0,0,.28); }
+.genre-answer-cover img { display:block; width:100%; height:100%; object-fit:cover; }
+@media(max-width:420px) { .genre-answer-reveal { gap:12px; } .genre-answer-cover { flex-basis:92px; width:92px; height:92px; } }
