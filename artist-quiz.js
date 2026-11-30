@@ -308,20 +308,33 @@
     details.textContent = question.type === "blindtest"
       ? `La bonne réponse : ${currentTrack?.title || question.title} — ${currentTrack?.artist?.name || artistCatalog[currentArtistId].name}.`
       : `La bonne réponse : ${question.title}.`;
-    revealElement.replaceChildren(heading, details);
-    if (question.type === "culture" && question.coverSearch) {
+    const copy = document.createElement("div");
+    copy.className = "artist-reveal-copy";
+    copy.append(heading, details);
+    const content = document.createElement("div");
+    content.className = "artist-reveal-content";
+    content.appendChild(copy);
+    revealElement.replaceChildren(content);
+    const addCover = (coverUrl, label) => {
+      if (!coverUrl) return;
+      const figure = document.createElement("figure");
+      figure.className = "artist-album-art";
+      const image = document.createElement("img");
+      image.src = coverUrl;
+      image.alt = `Pochette de l’album lié à ${label}`;
+      image.loading = "eager";
+      image.decoding = "async";
+      image.onerror = () => figure.remove();
+      figure.appendChild(image);
+      content.appendChild(figure);
+    };
+    if (question.type === "blindtest") {
+      addCover(currentTrack?.album?.cover_medium || currentTrack?.album?.cover_big || currentTrack?.album?.cover, currentTrack?.title || question.title);
+    } else if (question.type === "culture" && question.coverSearch) {
       const revealVersion = requestVersion;
       getCultureCover(question).then((coverUrl) => {
-        if (!coverUrl || !answered || revealVersion !== requestVersion) return;
-        const figure = document.createElement("figure");
-        figure.className = "artist-album-art";
-        const image = document.createElement("img");
-        image.src = coverUrl;
-        image.alt = `Pochette de l’album lié à ${question.coverTitle || question.title}`;
-        image.loading = "lazy";
-        image.decoding = "async";
-        figure.appendChild(image);
-        revealElement.appendChild(figure);
+        if (!answered || revealVersion !== requestVersion) return;
+        addCover(coverUrl, question.coverTitle || question.title);
       }).catch(() => {});
     }
     QuizzmuReactions.show(revealElement, correct, selectedButton);
