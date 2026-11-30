@@ -242,7 +242,11 @@
     nextButton.hidden = true;
     answerFeedback.textContent = "";
     answerFeedback.className = "feedback rap-answer-feedback";
-    rapScreen.querySelector(".rap-answer-cover")?.remove();
+    const oldReveal = rapScreen.querySelector(".rap-answer-reveal");
+    if (oldReveal) {
+      oldReveal.before(answerFeedback);
+      oldReveal.remove();
+    }
     stopAudio();
     audioButton.disabled = true;
     audioButton.textContent = "Chargement de l’extrait…";
@@ -329,7 +333,10 @@
       image.decoding = "async";
       image.onerror = () => figure.remove();
       figure.appendChild(image);
-      answerFeedback.after(figure);
+      const reveal = document.createElement("div");
+      reveal.className = "rap-answer-reveal";
+      answerFeedback.before(reveal);
+      reveal.append(answerFeedback, figure);
     }
     audioButton.disabled = true;
     skipButton.disabled = true;
