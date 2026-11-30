@@ -38,6 +38,6 @@
 .rap-answer-cover { flex: 0 0 110px; width: 110px; height: 110px; margin: 0; overflow: hidden; border-radius: 12px; box-shadow: 0 5px 16px rgba(0,0,0,.28); }
 .rap-answer-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 420px) {
-  .rap-answer-reveal { gap: 12px; padding: 10px 12px; }
+  .rap-answer-reveal { gap: 12px; padding: 0; border: 0; background: transparent; }
   .rap-answer-cover { flex-basis: 92px; width: 92px; height: 92px; }
 }
