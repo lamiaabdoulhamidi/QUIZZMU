@@ -61,6 +61,7 @@
   const choicesElement = document.getElementById("artistChoices");
   const revealElement = document.getElementById("artistReveal");
   const nextButton = document.getElementById("artistNextButton");
+  const skipButton = document.getElementById("artistSkipButton");
   const finalScore = document.getElementById("artistFinalScore");
   const endTitle = document.getElementById("artistEndTitle");
   const endBadge = document.getElementById("artistEndBadge");
@@ -235,6 +236,7 @@
     QuizzmuReactions.clear(revealElement);
     revealElement.hidden = true;
     nextButton.hidden = true;
+    skipButton.disabled = false;
     audio.pause();
     audio.removeAttribute("src");
     audio.load();
@@ -266,12 +268,12 @@
       setStatus(`${error.message || "Une erreur Deezer est survenue."} Tu peux répondre et continuer.`, "error");
     }
   }
-  function answer(selectedAnswer, selectedButton, timedOut = false) {
+  function answer(selectedAnswer, selectedButton, timedOut = false, wasPassed = false) {
     if (answered) return;
     answered = true;
     quizTimer.stop();
     const question = getArtistQuestions()[currentIndex];
-    const correct = normalize(selectedAnswer) === normalize(question.title);
+    const correct = !wasPassed && normalize(selectedAnswer) === normalize(question.title);
     if (correct) score += 10;
     window.QMProgress?.answer(scoreBadge,correct);
     if (question.type === "blindtest") audio.pause();
@@ -285,7 +287,7 @@
     });
     scoreBadge.textContent = `Score : ${score} / 100`;
     const heading = document.createElement("strong");
-    heading.textContent = timedOut ? "Temps écoulé !" : correct ? "Bonne réponse !" : "Réponse incorrecte.";
+    heading.textContent = timedOut ? "Temps écoulé !" : wasPassed ? "Question passée." : correct ? "Bonne réponse !" : "Réponse incorrecte.";
     const details = document.createElement("p");
     details.textContent = question.type === "blindtest"
       ? `La bonne réponse : ${currentTrack?.title || question.title} — ${currentTrack?.artist?.name || artistCatalog[currentArtistId].name}.`
@@ -296,6 +298,7 @@
     if (question.type === "blindtest") setStatus(correct ? "Bien joué !" : "Voici la bonne réponse.", correct ? "success" : "error");
     nextButton.textContent = currentIndex === getArtistQuestions().length - 1 ? "Voir mon score →" : "Suivant →";
     nextButton.hidden = false;
+    skipButton.disabled = true;
   }
   function finishGame() {
     quizTimer.stop();
@@ -324,6 +327,7 @@
     playButton.disabled = true;
     playButton.textContent = "Extrait indisponible";
   });
+  skipButton.addEventListener("click", () => answer("", null, false, true));
   nextButton.addEventListener("click", () => {
     if (!answered) return;
     if (currentIndex < getArtistQuestions().length - 1) { currentIndex += 1; renderQuestion(); }
