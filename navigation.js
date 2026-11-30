@@ -46,22 +46,22 @@
   // R&B uses its own Deezer module; Rap and artist modules are unchanged.
   const rnbStyles = document.createElement("link");
   rnbStyles.rel = "stylesheet";
-  rnbStyles.href = "rnb-deezer.css";
+  rnbStyles.href = "rnb-deezer.css?v=20261201coversall";
   document.head.appendChild(rnbStyles);
   const rnbModule = document.createElement("script");
-  rnbModule.src = "rnb-deezer.js?v=20261124score100";
+  rnbModule.src = "rnb-deezer.js?v=20261201coversall";
   document.body.appendChild(rnbModule);
 
   // Afro has its own Deezer module; existing genres and artist quizzes stay unchanged.
   const afroStyles = document.createElement("link");
   afroStyles.rel = "stylesheet";
-  afroStyles.href = "afro-deezer.css";
+  afroStyles.href = "afro-deezer.css?v=20261201coversall";
   document.head.appendChild(afroStyles);
   // The Afro script is loaded directly by index.html to guarantee initialization.
 
   const varieteStyles = document.createElement("link");
   varieteStyles.rel = "stylesheet";
-  varieteStyles.href = "variete-deezer.css";
+  varieteStyles.href = "variete-deezer.css?v=20261201coversall";
   document.head.appendChild(varieteStyles);
 
   function hideAllQuizScreens() {
