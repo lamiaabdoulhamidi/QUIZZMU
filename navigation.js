@@ -37,10 +37,10 @@
   // Add the standalone RAP quiz module and its scoped styles; the other modes stay unchanged.
   const rapStyles = document.createElement("link");
   rapStyles.rel = "stylesheet";
-  rapStyles.href = "rap-deezer.css?v=20261130covers2";
+  rapStyles.href = "rap-deezer.css?v=20261201covers4";
   document.head.appendChild(rapStyles);
   const rapModule = document.createElement("script");
-  rapModule.src = "rap-deezer.js?v=20261130covers2";
+  rapModule.src = "rap-deezer.js?v=20261201covers4";
   document.body.appendChild(rapModule);
 
   // R&B uses its own Deezer module; Rap and artist modules are unchanged.
