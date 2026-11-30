@@ -81,6 +81,7 @@
       <span class="badge success">FIN DE PARTIE</span>
       <h3 id="varieteFinalTitle">Partie terminée</h3>
       <p id="varieteFinalScore"></p>
+      <div class="qm-song-recap" id="varieteSongRecap" aria-label="Récapitulatif des morceaux"></div>
       <button id="varieteReplayButton" class="primary-btn" type="button">Rejouer ce niveau</button>
     </div>
     <p class="variete-deezer-attribution">Extraits de 30 secondes fournis par <a href="https://www.deezer.com/" target="_blank" rel="noopener noreferrer">Deezer</a>. Lecture en ligne, sans téléchargement.</p>
@@ -111,6 +112,8 @@
   let answered = false;
   let requestVersion = 0;
   let currentTrack = null;
+  let songResults = [];
+  let lastAnswerCorrect = false;
   const quizTimer = QuizzmuTimer.create(playArea.querySelector(".game-header"), () => passQuestion(true));
 
   function normalize(value) {
@@ -222,6 +225,8 @@
     }));
     currentIndex = 0;
     score = 0;
+    songResults = [];
+    lastAnswerCorrect = false;
     window.QMProgress?.reset(scoreBadge);
     answered = false;
     finalArea.classList.add("hidden");
@@ -288,6 +293,7 @@
     const question = questions[currentIndex];
     const correct = normalize(selectedOption.title) === normalize(question.title);
     stopAudio();
+    lastAnswerCorrect = correct;
     if (correct) score += 10;
     window.QMProgress?.answer(scoreBadge,correct);
     selectedButton.classList.add(correct ? "correct" : "incorrect");
@@ -307,6 +313,7 @@
     if (answered) return;
     window.QMProgress?.answer(scoreBadge,false);
     answered = true;
+    lastAnswerCorrect = false;
     quizTimer.stop();
     stopAudio();
     choices.querySelectorAll("button").forEach((button) => {
@@ -321,8 +328,9 @@
 
   function revealAndAdvance(question) {
     const artist = currentTrack?.artist?.name || question.artist;
+    const coverUrl = currentTrack?.album?.cover_medium || currentTrack?.album?.cover_big || currentTrack?.album?.cover || "";
+    songResults.push({ title: currentTrack?.title || question.title, artist, coverUrl, correct: lastAnswerCorrect });
     answerFeedback.textContent += ` Réponse : « ${currentTrack?.title || question.title} » — ${artist}${question.featuring ? ` feat. ${question.featuring}` : ""}.`;
-    const coverUrl = currentTrack?.album?.cover_medium || currentTrack?.album?.cover_big || currentTrack?.album?.cover;
     if (coverUrl) {
       const figure = document.createElement("figure");
       figure.className = "genre-answer-cover";
@@ -358,6 +366,23 @@
     finalArea.classList.remove("hidden");
     varieteScreen.querySelector("#varieteFinalTitle").textContent = `Niveau ${LEVEL_LABELS[selectedLevel]} terminé`;
     varieteScreen.querySelector("#varieteFinalScore").textContent = `Ton score final : ${score} / 100 points.`;
+    const recap = varieteScreen.querySelector("#varieteSongRecap");
+    recap.replaceChildren(...songResults.map((item, index) => {
+      const row = document.createElement("div");
+      row.className = `qm-song-recap-row ${item.correct ? "is-correct" : "is-incorrect"}`;
+      const image = document.createElement("img");
+      image.className = "qm-song-recap-cover";
+      image.alt = item.title ? `Pochette de ${item.title}` : "Pochette du morceau";
+      image.loading = "lazy";
+      if (item.coverUrl) image.src = item.coverUrl; else image.hidden = true;
+      const copy = document.createElement("span"); copy.className = "qm-song-recap-copy";
+      const title = document.createElement("strong"); title.textContent = item.title || "Morceau";
+      const artistName = document.createElement("small"); artistName.textContent = item.artist || "";
+      const result = document.createElement("span"); result.className = "qm-song-recap-result"; result.textContent = item.correct ? "✓" : "✕";
+      copy.append(title, artistName); row.append(image, copy, result);
+      row.setAttribute("aria-label", `Morceau ${index + 1} : ${item.title}, ${item.correct ? "bonne réponse" : "mauvaise réponse"}`);
+      return row;
+    }));
     window.QMProgress?.record(varieteScreen.querySelector("#varieteFinalScore"),"variete:qcm:"+selectedLevel,score);
   }
 
