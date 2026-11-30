@@ -123,6 +123,18 @@
     }
     return track;
   }
+  async function getCultureCover(question) {
+    const endpoint = question.coverType === "album" ? "album" : "track";
+    const query = question.coverSearch || `${question.title} ${ARTIST}`;
+    const results = await requestJSONP(`https://api.deezer.com/search/${endpoint}?q=${encodeURIComponent(query)}`);
+    const expected = normalize(question.coverTitle || question.title);
+    const match = (Array.isArray(results.data) ? results.data : []).find((item) => {
+      const title = normalize(item.title);
+      return (title === expected || title.startsWith(`${expected} `)) && normalize(item.artist?.name).includes(normalize(ARTIST));
+    });
+    const cover = question.coverType === "album" ? match?.cover_big || match?.cover_medium : match?.album?.cover_big || match?.album?.cover_medium;
+    return typeof cover === "string" && cover.startsWith("https://") ? cover : null;
+  }
   function renderChoices(question) {
     let answers;
     if (question.type === "culture") answers = question.answers;
@@ -202,8 +214,36 @@
     details.textContent = question.type === "blindtest"
       ? `La bonne réponse : ${currentTrack?.title || question.title} — ${currentTrack?.artist?.name || ARTIST}.`
       : `La bonne réponse : ${question.title}.`;
-    reveal.replaceChildren(heading, details);
-      QuizzmuReactions.show(reveal, correct);
+    const copy = document.createElement("div");
+    copy.className = "artist-reveal-copy";
+    copy.append(heading, details);
+    const content = document.createElement("div");
+    content.className = "artist-reveal-content";
+    content.appendChild(copy);
+    reveal.replaceChildren(content);
+    const addCover = (coverUrl, label) => {
+      if (!coverUrl) return;
+      const figure = document.createElement("figure");
+      figure.className = "artist-album-art";
+      const image = document.createElement("img");
+      image.src = coverUrl;
+      image.alt = `Pochette de l’album lié à ${label}`;
+      image.loading = "eager";
+      image.decoding = "async";
+      image.onerror = () => figure.remove();
+      figure.appendChild(image);
+      content.appendChild(figure);
+    };
+    if (question.type === "blindtest") {
+      addCover(currentTrack?.album?.cover_medium || currentTrack?.album?.cover_big || currentTrack?.album?.cover, currentTrack?.title || question.title);
+    } else if (question.type === "culture") {
+      const revealVersion = requestVersion;
+      getCultureCover(question).then((coverUrl) => {
+        if (revealVersion !== requestVersion || !answered) return;
+        addCover(coverUrl, question.coverTitle || question.title);
+      }).catch(() => {});
+    }
+    QuizzmuReactions.show(reveal, correct);
     reveal.hidden = false;
     if (question.type === "blindtest" && !currentTrack?.preview) setStatus("L’extrait Deezer est indisponible, mais tu peux continuer.", "error");
     nextButton.textContent = currentIndex === questions.length - 1 ? "Voir mon score →" : "Question suivante →";
