@@ -31,3 +31,7 @@
   .rap-choices { grid-template-columns: 1fr; }
   .rap-level-picker .difficulty-btn { flex: 1 1 30%; }
 }
+
+/* Pochette discrète révélée après la réponse au QCM Rap. */
+.rap-answer-cover { width: 76px; height: 76px; margin: 8px auto 14px; overflow: hidden; border-radius: 10px; box-shadow: 0 5px 16px rgba(0,0,0,.28); }
+.rap-answer-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
