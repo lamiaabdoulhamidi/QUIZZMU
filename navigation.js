@@ -40,7 +40,7 @@
   rapStyles.href = "rap-deezer.css?v=20261201covers4";
   document.head.appendChild(rapStyles);
   const rapModule = document.createElement("script");
-  rapModule.src = "rap-deezer.js?v=20261201covers4";
+  rapModule.src = "rap-deezer.js?v=20261201recap";
   document.body.appendChild(rapModule);
 
   // R&B uses its own Deezer module; Rap and artist modules are unchanged.
