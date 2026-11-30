@@ -242,6 +242,7 @@
     nextButton.hidden = true;
     answerFeedback.textContent = "";
     answerFeedback.className = "feedback rap-answer-feedback";
+    rapScreen.querySelector(".rap-answer-cover")?.remove();
     stopAudio();
     audioButton.disabled = true;
     audioButton.textContent = "Chargement de l’extrait…";
@@ -317,6 +318,19 @@
   function revealAndAdvance(question) {
     const artist = currentTrack?.artist?.name || question.artist;
     answerFeedback.textContent += ` Réponse : « ${currentTrack?.title || question.title} » — ${artist}${question.featuring ? ` feat. ${question.featuring}` : ""}.`;
+    const coverUrl = currentTrack?.album?.cover_medium || currentTrack?.album?.cover_big || currentTrack?.album?.cover;
+    if (coverUrl) {
+      const figure = document.createElement("figure");
+      figure.className = "rap-answer-cover";
+      const image = document.createElement("img");
+      image.src = coverUrl;
+      image.alt = `Pochette de l’album ${currentTrack.album.title || question.title}`;
+      image.loading = "eager";
+      image.decoding = "async";
+      image.onerror = () => figure.remove();
+      figure.appendChild(image);
+      answerFeedback.after(figure);
+    }
     audioButton.disabled = true;
     skipButton.disabled = true;
     nextButton.textContent = currentIndex === questions.length - 1 ? "Voir mon score →" : "Question suivante →";
