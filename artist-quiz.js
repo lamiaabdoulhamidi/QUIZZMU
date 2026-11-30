@@ -16,7 +16,7 @@
       ],
       cultureQuestions: [
         { type: "culture", prompt: "Dans quel groupe Beyoncé a-t-elle commencé sa carrière ?", title: "Destiny’s Child", answers: ["Destiny’s Child", "TLC", "En Vogue", "The Supremes"] },
-        { type: "culture", prompt: "En quelle année l’album Lemonade est-il sorti ?", title: "2016", answers: ["2014", "2015", "2016", "2018"] },
+        { type: "culture", prompt: "En quelle année l’album Lemonade est-il sorti ?", title: "2016", answers: ["2014", "2015", "2016", "2018"], coverSearch: "Lemonade Beyoncé", coverTitle: "Lemonade", coverType: "album" },
         { type: "culture", prompt: "Dans quelle ville Beyoncé est-elle née ?", title: "Houston", answers: ["Atlanta", "Houston", "Dallas", "New Orleans"] }
       ]
     },
@@ -31,10 +31,10 @@
         { type: "blindtest", title: "Bad", artist: "Michael Jackson", search: "Bad Michael Jackson" }
       ],
       cultureQuestions: [
-        { type: "culture", prompt: "Quel album de Michael Jackson est considéré comme l’un des plus vendus de tous les temps ?", title: "Thriller", answers: ["Off the Wall", "Thriller", "Bad", "Dangerous"] },
+        { type: "culture", prompt: "Quel album de Michael Jackson est considéré comme l’un des plus vendus de tous les temps ?", title: "Thriller", answers: ["Off the Wall", "Thriller", "Bad", "Dangerous"], coverSearch: "Thriller Michael Jackson", coverTitle: "Thriller", coverType: "album" },
         { type: "culture", prompt: "Quel groupe de musique a lancé la carrière de Michael Jackson avant sa carrière solo ?", title: "The Jackson 5", answers: ["The Jackson 5", "The Temptations", "The Supremes", "The Four Tops"] },
-        { type: "culture", prompt: "Quel titre de Michael Jackson est associé au célèbre pas de danse du moonwalk ?", title: "Billie Jean", answers: ["Beat It", "Billie Jean", "Smooth Criminal", "Man in the Mirror"] },
-        { type: "culture", prompt: "Lequel de ces albums est sorti avant Dangerous ?", title: "Bad", answers: ["HIStory", "Bad", "Invincible", "Number Ones"] },
+        { type: "culture", prompt: "Quel titre de Michael Jackson est associé au célèbre pas de danse du moonwalk ?", title: "Billie Jean", answers: ["Beat It", "Billie Jean", "Smooth Criminal", "Man in the Mirror"], coverSearch: "Billie Jean Michael Jackson", coverTitle: "Billie Jean", coverType: "track" },
+        { type: "culture", prompt: "Lequel de ces albums est sorti avant Dangerous ?", title: "Bad", answers: ["HIStory", "Bad", "Invincible", "Number Ones"], coverSearch: "Bad Michael Jackson", coverTitle: "Bad", coverType: "album" },
         { type: "culture", prompt: "Dans quelle ville Michael Jackson est-il né ?", title: "Gary", answers: ["Chicago", "Gary", "Detroit", "Los Angeles"] }
       ]
     }
@@ -156,6 +156,22 @@
       return track;
     }
     throw new Error("Deezer n’a pas trouvé ce morceau.");
+  }
+
+  async function getCultureCover(question) {
+    if (!question.coverSearch) return null;
+    const endpoint = question.coverType === "album" ? "album" : "track";
+    const results = await requestJSONP(`https://api.deezer.com/search/${endpoint}?q=${encodeURIComponent(question.coverSearch)}`);
+    const list = Array.isArray(results.data) ? results.data : [];
+    const expectedArtist = normalize(artistCatalog[currentArtistId].name);
+    const expectedTitle = normalize(question.coverTitle || question.title);
+    const match = list.find((item) => {
+      const title = normalize(item.title);
+      const artist = normalize(item.artist?.name);
+      return artist.includes(expectedArtist) && (title === expectedTitle || title.startsWith(expectedTitle + " "));
+    });
+    const cover = question.coverType === "album" ? match?.cover_big || match?.cover_medium : match?.album?.cover_big || match?.album?.cover_medium;
+    return typeof cover === "string" && cover.startsWith("https://") ? cover : null;
   }
 
   function setMode(mode) {
@@ -293,6 +309,21 @@
       ? `La bonne réponse : ${currentTrack?.title || question.title} — ${currentTrack?.artist?.name || artistCatalog[currentArtistId].name}.`
       : `La bonne réponse : ${question.title}.`;
     revealElement.replaceChildren(heading, details);
+    if (question.type === "culture" && question.coverSearch) {
+      const revealVersion = requestVersion;
+      getCultureCover(question).then((coverUrl) => {
+        if (!coverUrl || !answered || revealVersion !== requestVersion) return;
+        const figure = document.createElement("figure");
+        figure.className = "artist-album-art";
+        const image = document.createElement("img");
+        image.src = coverUrl;
+        image.alt = `Pochette de l’album lié à ${question.coverTitle || question.title}`;
+        image.loading = "lazy";
+        image.decoding = "async";
+        figure.appendChild(image);
+        revealElement.appendChild(figure);
+      }).catch(() => {});
+    }
     QuizzmuReactions.show(revealElement, correct, selectedButton);
     revealElement.hidden = false;
     if (question.type === "blindtest") setStatus(correct ? "Bien joué !" : "Voici la bonne réponse.", correct ? "success" : "error");
