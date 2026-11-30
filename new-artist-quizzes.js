@@ -719,6 +719,7 @@
     let answered = false;
     let requestVersion = 0;
     let currentTrack = null;
+    let songResults = [];
     const quizTimer = QuizzmuTimer.create(game.querySelector(".game-header"), () => answer("", true, true));
     let inQuiz = false;
 
@@ -827,6 +828,7 @@
       stopAudio();
       const correct = !wasPassed && normalize(selectedAnswer) === normalize(question.title);
       if (correct) score += 10;
+      songResults.push({ title: question.title, artist: question.type === 'blindtest' ? (currentTrack?.artist?.name || artist.name) : artist.name, coverUrl: question.type === 'blindtest' ? (currentTrack?.album?.cover_medium || currentTrack?.album?.cover_big || '') : '', correct, label: question.type === 'culture' ? question.prompt : '' });
       window.QMProgress?.answer(game.querySelector("[data-score]"),correct);
       choices.querySelectorAll("button").forEach((button) => {
         button.disabled = true;
@@ -883,12 +885,17 @@
       runQuestions = shuffle(questions);
       currentIndex = 0;
       score = 0;
+      songResults = [];
       window.QMProgress?.reset(game.querySelector("[data-score]"));
       answered = false;
       artistStart.classList.add("hidden");
       end.classList.add("hidden");
       game.classList.remove("hidden");
       renderQuestion();
+    }
+    function renderSongRecap(container, items) {
+      let recap=container.querySelector('.qm-song-recap'); if(!recap){recap=document.createElement('div');recap.className='qm-song-recap';container.querySelector('.panel-content')?.appendChild(recap);}
+      recap.replaceChildren(...items.map((item,index)=>{const row=document.createElement('div');row.className='qm-song-recap-row '+(item.correct?'is-correct':'is-incorrect');const image=document.createElement('img');image.className='qm-song-recap-cover';image.alt='Pochette de '+item.title;image.loading='lazy';if(item.coverUrl)image.src=item.coverUrl;else image.hidden=true;const copy=document.createElement('span');copy.className='qm-song-recap-copy';const title=document.createElement('strong');title.textContent=item.title;const artist=document.createElement('small');artist.textContent=item.label||item.artist;copy.append(title,artist);const result=document.createElement('span');result.className='qm-song-recap-result';result.textContent=item.correct?'✓':'✕';row.append(image,copy,result);row.setAttribute('aria-label','Question '+(index+1)+' : '+item.title+', '+(item.correct?'bonne réponse':'mauvaise réponse'));return row;}));
     }
     function finish() {
     quizTimer.stop();
@@ -899,6 +906,7 @@
       artistStart.classList.add("hidden");
       end.classList.remove("hidden");
       end.querySelector("[data-final-score]").textContent = `Ton score : ${score} / 100`;
+      renderSongRecap(end, songResults);
     window.QMProgress?.record(end.querySelector("[data-final-score]"),"artist:"+artist.name,score);
     }
     function leaveToDirectory() {
