@@ -4,38 +4,38 @@
   const artistCatalog = {
     beyonce: {
       name: "Beyoncé",
-      intro: "7 blind tests et 3 questions de culture musicale.",
+      intro: "6 blind tests et 4 questions de culture musicale.",
       blindTests: [
         { type: "blindtest", title: "Halo", artist: "Beyoncé", search: "Halo Beyoncé", fallbackTrackId: "2137356" },
         { type: "blindtest", title: "Crazy in Love", artist: "Beyoncé", search: "Crazy in Love Beyoncé" },
         { type: "blindtest", title: "Single Ladies", artist: "Beyoncé", search: "Single Ladies Beyoncé" },
         { type: "blindtest", title: "Irreplaceable", artist: "Beyoncé", search: "Irreplaceable Beyoncé" },
         { type: "blindtest", title: "Love On Top", artist: "Beyoncé", search: "Love On Top Beyoncé" },
-        { type: "blindtest", title: "Formation", artist: "Beyoncé", search: "Formation Beyoncé" },
-        { type: "blindtest", title: "BREAK MY SOUL", artist: "Beyoncé", search: "BREAK MY SOUL Beyoncé" }
+        { type: "blindtest", title: "Formation", artist: "Beyoncé", search: "Formation Beyoncé" }
       ],
       cultureQuestions: [
         { type: "culture", prompt: "Dans quel groupe Beyoncé a-t-elle commencé sa carrière ?", title: "Destiny’s Child", answers: ["Destiny’s Child", "TLC", "En Vogue", "The Supremes"] },
         { type: "culture", prompt: "En quelle année l’album Lemonade est-il sorti ?", title: "2016", answers: ["2014", "2015", "2016", "2018"], coverSearch: "Lemonade Beyoncé", coverTitle: "Lemonade", coverType: "album" },
-        { type: "culture", prompt: "Dans quelle ville Beyoncé est-elle née ?", title: "Houston", answers: ["Atlanta", "Houston", "Dallas", "New Orleans"] }
+        { type: "culture", prompt: "Dans quelle ville Beyoncé est-elle née ?", title: "Houston", answers: ["Atlanta", "Houston", "Dallas", "New Orleans"] },
+        { type: "culture", prompt: "En quelle année Beyoncé a-t-elle sorti l’album Renaissance ?", title: "2022", answers: ["2018", "2020", "2022", "2024"], coverSearch: "Renaissance Beyoncé", coverTitle: "Renaissance", coverType: "album" }
       ]
     },
     michaeljackson: {
       name: "Michael Jackson",
-      intro: "5 blind tests et 5 questions de culture musicale.",
+      intro: "6 blind tests et 4 questions de culture musicale.",
       blindTests: [
         { type: "blindtest", title: "Billie Jean", artist: "Michael Jackson", search: "Billie Jean Michael Jackson" },
         { type: "blindtest", title: "Thriller", artist: "Michael Jackson", search: "Thriller Michael Jackson" },
         { type: "blindtest", title: "Beat It", artist: "Michael Jackson", search: "Beat It Michael Jackson" },
         { type: "blindtest", title: "Smooth Criminal", artist: "Michael Jackson", search: "Smooth Criminal Michael Jackson" },
-        { type: "blindtest", title: "Bad", artist: "Michael Jackson", search: "Bad Michael Jackson" }
+        { type: "blindtest", title: "Bad", artist: "Michael Jackson", search: "Bad Michael Jackson" },
+        { type: "blindtest", title: "Black or White", artist: "Michael Jackson", search: "Black or White Michael Jackson" }
       ],
       cultureQuestions: [
         { type: "culture", prompt: "Quel album de Michael Jackson est considéré comme l’un des plus vendus de tous les temps ?", title: "Thriller", answers: ["Off the Wall", "Thriller", "Bad", "Dangerous"], coverSearch: "Thriller Michael Jackson", coverTitle: "Thriller", coverType: "album" },
         { type: "culture", prompt: "Quel groupe de musique a lancé la carrière de Michael Jackson avant sa carrière solo ?", title: "The Jackson 5", answers: ["The Jackson 5", "The Temptations", "The Supremes", "The Four Tops"] },
         { type: "culture", prompt: "Quel titre de Michael Jackson est associé au célèbre pas de danse du moonwalk ?", title: "Billie Jean", answers: ["Beat It", "Billie Jean", "Smooth Criminal", "Man in the Mirror"], coverSearch: "Billie Jean Michael Jackson", coverTitle: "Billie Jean", coverType: "track" },
-        { type: "culture", prompt: "Lequel de ces albums est sorti avant Dangerous ?", title: "Bad", answers: ["HIStory", "Bad", "Invincible", "Number Ones"], coverSearch: "Bad Michael Jackson", coverTitle: "Bad", coverType: "album" },
-        { type: "culture", prompt: "Dans quelle ville Michael Jackson est-il né ?", title: "Gary", answers: ["Chicago", "Gary", "Detroit", "Los Angeles"] }
+        { type: "culture", prompt: "Lequel de ces albums est sorti avant Dangerous ?", title: "Bad", answers: ["HIStory", "Bad", "Invincible", "Number Ones"], coverSearch: "Bad Michael Jackson", coverTitle: "Bad", coverType: "album" }
       ]
     }
   };
@@ -74,6 +74,7 @@
   let currentTrack = null;
   let songResults = [];
   let currentArtistId = "beyonce";
+  let runQuestions = [];
   let savedHeaderButtonState = [];
   const quizTimer = QuizzmuTimer.create(gameScreen.querySelector(".game-header"), () => answer("", null, true));
 
@@ -93,8 +94,7 @@
     audioStatus.className = `feedback ${kind}`.trim();
   }
   function getArtistQuestions() {
-    const artist = artistCatalog[currentArtistId];
-    return [...artist.blindTests, ...artist.cultureQuestions];
+    return runQuestions;
   }
 
   // JSONP pattern retained from the tested Deezer prototype for GitHub Pages compatibility.
@@ -212,6 +212,8 @@
   }
   function startGame(artistId) {
     if (artistId) currentArtistId = artistId;
+    const artist = artistCatalog[currentArtistId];
+    runQuestions = shuffle([...artist.blindTests, ...artist.cultureQuestions]);
     stopArtistAudio();
     currentIndex = 0;
     score = 0;
