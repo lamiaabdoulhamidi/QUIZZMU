@@ -284,7 +284,6 @@
       _fallbackIndex: fallbackIndex + 1,
       options: shuffle([replacement, ...distractors])
     };
-    setStatus("On prépare un autre morceau…");
     showQuestion();
     return true;
   }
@@ -484,6 +483,8 @@
         await audio.play();
         audioButton.textContent = "⏸ Pause";
       } catch {
+        const question = questions[currentIndex];
+        if (question && retryWithFallback(question, requestVersion, "play-error")) return;
         setStatus("La lecture de l’extrait a échoué. Tu peux répondre ou passer.", "error");
       }
     } else audio.pause();
