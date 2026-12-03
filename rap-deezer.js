@@ -40,6 +40,41 @@
       { title: "Saint Pablo", artist: "Kanye West" }
     ]
   };
+  // Deux morceaux de secours par niveau : ils ne sont joués qu'en cas d'échec Deezer.
+  const FALLBACK_TRACKS = {
+  facile: [
+    {
+      title: "Bande organisée",
+      artist: "13 Organisé"
+    },
+    {
+      title: "La Kiffance",
+      artist: "Naps"
+    }
+  ],
+  moyen: [
+    {
+      title: "Mona Lisa",
+      artist: "Booba",
+      featuring: "JSX"
+    },
+    {
+      title: "Médicament",
+      artist: "Niska",
+      featuring: "Booba"
+    }
+  ],
+  difficile: [
+    {
+      title: "Nwaar Is The New Black",
+      artist: "Damso"
+    },
+    {
+      title: "Saint-Valentin",
+      artist: "Ninho"
+    }
+  ]
+};
   const LEVEL_LABELS = { facile: "Facile", moyen: "Moyen", difficile: "Difficile" };
   const rapButton = document.querySelector('.genre-btn[data-genre="rap"]');
   const startScreen = document.getElementById("startScreen");
@@ -221,6 +256,7 @@
     requestVersion += 1;
     questions = shuffle(TRACKS[selectedLevel]).map((track) => ({
       ...track,
+      _fallbackIndex: 0,
       options: shuffle([track, ...shuffle(TRACKS[selectedLevel].filter((item) => item.title !== track.title)).slice(0, 3)])
     }));
     currentIndex = 0;
@@ -232,6 +268,25 @@
     finalArea.classList.add("hidden");
     playArea.classList.remove("hidden");
     showQuestion();
+  }
+
+  function retryWithFallback(question, version, reason) {
+    if (version !== requestVersion || answered) return false;
+    const fallbackIndex = question._fallbackIndex || 0;
+    const replacement = FALLBACK_TRACKS[selectedLevel][fallbackIndex];
+    if (!replacement) return false;
+
+    const distractors = shuffle(TRACKS[selectedLevel].filter((track) =>
+      track.title !== replacement.title && track.artist !== replacement.artist
+    )).slice(0, 3);
+    questions[currentIndex] = {
+      ...replacement,
+      _fallbackIndex: fallbackIndex + 1,
+      options: shuffle([replacement, ...distractors])
+    };
+    setStatus("On prépare un autre morceau…");
+    showQuestion();
+    return true;
   }
 
   async function showQuestion() {
@@ -279,10 +334,11 @@
       setStatus("Extrait chargé. Écoute puis choisis une réponse.", "success");
     } catch (error) {
       if (version !== requestVersion) return;
+      if (retryWithFallback(question, version, error)) return;
       audioButton.disabled = true;
       audioButton.textContent = "Extrait indisponible";
       quizTimer.start();
-      setStatus(`${error.message || "Une erreur Deezer est survenue."} Tu peux répondre ou passer.`, "error");
+      setStatus("Ce morceau est momentanément indisponible. Tu peux répondre ou passer.", "error");
     }
   }
 
@@ -439,7 +495,9 @@
   audio.addEventListener("ended", () => { audioButton.textContent = "▶ Réécouter l’extrait"; });
   audio.addEventListener("error", () => {
     if (!currentTrack || answered) return;
-    setStatus("L’extrait est indisponible ou a expiré. Tu peux quand même répondre ou passer.", "error");
+    const question = questions[currentIndex];
+    if (question && retryWithFallback(question, requestVersion, "audio-error")) return;
+    setStatus("Ce morceau est momentanément indisponible. Tu peux quand même répondre ou passer.", "error");
     audioButton.disabled = true;
     audioButton.textContent = "Extrait indisponible";
   });
