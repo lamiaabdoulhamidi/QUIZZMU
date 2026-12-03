@@ -1,4 +1,4 @@
-# QuizzMU
+# QUIZZMU
 
 Un petit site web de quiz musical en français.
 
