@@ -42,7 +42,7 @@
       /* Afficher immédiatement le contenu de l'accueil. */
       #welcomeScreen .welcome-content, #welcomeScreen .welcome-content > * { animation: none !important; opacity: 1; }
     /* Cartes de choix illustrées par Deezer, sans modifier la navigation. */
-      #modeSelection .mode-selection-inner { width: min(920px,100%); max-width:920px; }
+      #modeSelection .mode-selection-inner { width: min(990px,100%); max-width:990px; }
       #modeSelection .mode-cards { margin-top:26px; gap:22px; }
       #modeSelection .mode-card { flex-direction:column; align-items:center; text-align:center; gap:12px; padding:18px 18px; min-height:0; overflow:hidden; background:linear-gradient(155deg,rgba(132,65,191,.19),rgba(99,43,157,.09) 75%,rgba(99,43,157,.03)); border:1px solid rgba(189,105,255,.09); box-shadow:none; }
       #modeSelection .mode-card:hover { background:linear-gradient(155deg,rgba(132,65,191,.27),rgba(99,43,157,.10)); border-color:rgba(189,105,255,.28); box-shadow:none; }
@@ -58,6 +58,17 @@
       #modeSelection .mode-card-copy > span:last-child { max-width:390px; }
       #modeSelection .qm-mode-play { display:inline-flex; gap:12px; align-items:center; justify-content:center; background:#a64ee8; color:white; border-radius:999px; padding:10px 32px; font-weight:700; }
       @media(max-width:700px) { #modeSelection .mode-cards { grid-template-columns:1fr; } #modeSelection .qm-mode-art { min-height:100px; } #modeSelection .qm-mode-art img { max-width:125px; } }
+     
+      #modeSelection .mode-card { isolation:isolate; min-height:365px; justify-content:flex-end; padding:24px; gap:14px; background:linear-gradient(150deg,#29143e,#180e26); border-color:rgba(189,105,255,.22); }
+      #modeSelection .qm-mode-art { position:absolute; inset:0 0 auto; height:78%; min-height:0; padding:0; z-index:-1; overflow:hidden; mask-image:linear-gradient(#000 42%,transparent 100%); -webkit-mask-image:linear-gradient(#000 42%,transparent 100%); }
+      #modeSelection .qm-mode-art img { position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:center 30%; border:0; border-radius:0; margin:0; transform:none; opacity:0; transition:opacity .85s ease; }
+      #modeSelection .qm-mode-art img:nth-child(n) { transform:none; margin:0; z-index:auto; }
+      #modeSelection .qm-mode-art img.qm-active { opacity:1; }
+      #modeSelection .qm-vinyl { position:absolute; width:74%; aspect-ratio:1; top:8%; left:13%; border-radius:50%; transform:rotate(-18deg); background:radial-gradient(circle,#160c20 0 2%,#9b4bd0 2.5% 14%,#25132e 14.5% 16%,transparent 16.5%), conic-gradient(from 25deg,transparent,#a76acb55,transparent 30%,#0009 48%,#b47ad055 70%,transparent), repeating-radial-gradient(circle,#19151f 0 2px,#302637 3px,#141119 4px 6px); box-shadow:0 0 0 1px #694584; }
+      #modeSelection .mode-card-copy { flex:0; position:relative; }
+      #modeSelection .qm-mode-play { position:relative; }
+      @media(max-width:700px){#modeSelection .mode-card{min-height:320px;} }
+      @media(prefers-reduced-motion:reduce){#modeSelection .qm-mode-art img{transition:none;}}
     </style>
   </head>
   <body>
@@ -86,12 +97,12 @@
         <p class="mode-intro">Des classiques incontournables aux hits du moment, teste ta culture musicale.</p>
         <div class="mode-cards">
           <button class="mode-card questions-mode" type="button" data-open-mode="questions">
-            <span class="qm-mode-art" aria-hidden="true"><img hidden alt="" data-kind="album" data-name="Aya Nakamura" data-album="DNK" /><img hidden alt="" data-kind="album" data-name="Rihanna" data-album="ANTI" /><img hidden alt="" data-kind="album" data-name="Ninho" data-album="NI" /></span>
+            <span class="qm-mode-art" aria-hidden="true"><span class="qm-vinyl"></span></span>
             <span class="mode-card-copy"><strong><span aria-hidden="true">♫</span> Blind test par genre</strong><span>Reconnais les morceaux et prouve que tu maîtrises ton genre préféré.</span></span>
             <span class="qm-mode-play">Jouer <span aria-hidden="true">→</span></span>
           </button>
           <button class="mode-card artist-mode" type="button" data-open-mode="artist">
-            <span class="qm-mode-art" aria-hidden="true"><img hidden alt="" data-kind="artist" data-name="Michael Jackson" /><img hidden alt="" data-kind="artist" data-name="Beyoncé" /><img hidden alt="" data-kind="artist" data-name="Drake" /></span>
+            <span class="qm-mode-art" aria-hidden="true"><img hidden alt="" data-kind="artist" data-name="Beyoncé" /><img hidden alt="" data-kind="artist" data-name="Michael Jackson" /><img hidden alt="" data-kind="artist" data-name="Drake" /></span>
             <span class="mode-card-copy"><strong><span aria-hidden="true">✦</span> Spécial Artiste</strong><span>Plongez dans l’univers d’un de vos artistes préférés.</span></span>
             <span class="qm-mode-play">Jouer <span aria-hidden="true">→</span></span>
           </button>
@@ -383,7 +394,14 @@ record(el,key,score){ /* Records désactivés. */ }
       if (await show(song?.album?.cover_xl || song?.album?.cover_big || song?.album?.cover_medium)) return;
     }
   }
-  document.querySelectorAll("#modeSelection .qm-mode-art img").forEach(load);
+  const portraits = Array.from(document.querySelectorAll("#modeSelection .artist-mode .qm-mode-art img"));
+  let current = null;
+  function activate(img) { portraits.forEach(p => p.classList.toggle("qm-active",p===img)); current=img; }
+  portraits.forEach(async img => { await load(img); if (!img.hidden && (!current || img===portraits[0])) activate(img); });
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => {
+    const ready=portraits.filter(p=>!p.hidden);
+    if(ready.length>1 && !document.hidden && document.querySelector("#modeSelection").getClientRects().length) activate(ready[(ready.indexOf(current)+1)%ready.length]);
+  },5000);
 })();
 </script>
 </body>
