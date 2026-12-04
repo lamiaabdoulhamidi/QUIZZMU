@@ -44,7 +44,8 @@
     /* Cartes de choix illustrées par Deezer, sans modifier la navigation. */
       #modeSelection .mode-selection-inner { width: min(1120px,100%); max-width:1120px; }
       #modeSelection .mode-cards { margin-top:32px; gap:20px; }
-      #modeSelection .mode-card { flex-direction:column; align-items:center; text-align:center; gap:16px; padding:24px 20px; min-height:0; overflow:hidden; }
+      #modeSelection .mode-card { flex-direction:column; align-items:center; text-align:center; gap:16px; padding:24px 20px; min-height:0; overflow:hidden; background:linear-gradient(155deg,rgba(132,65,191,.19),rgba(99,43,157,.09) 75%,rgba(99,43,157,.03)); border:1px solid rgba(189,105,255,.09); box-shadow:none; }
+      #modeSelection .mode-card:hover { background:linear-gradient(155deg,rgba(132,65,191,.27),rgba(99,43,157,.10)); border-color:rgba(189,105,255,.28); box-shadow:none; }
       #modeSelection .mode-card::after { display:none; }
       #modeSelection .qm-mode-art { display:flex; align-items:center; justify-content:center; width:100%; min-height:clamp(110px,16vw,200px); padding:12px 10px; isolation:isolate; }
       #modeSelection .qm-mode-art img { width:34%; max-width:172px; aspect-ratio:1; object-fit:cover; border-radius:12px; border:1px solid #76518f; transform:rotate(-9deg); }
@@ -344,23 +345,44 @@ record(el,key,score){ /* Records désactivés. */ }
 (() => {
   const norm = v => String(v || "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
   let seq = 0;
-  document.querySelectorAll("#modeSelection .qm-mode-art img").forEach(img => {
+  function request(path, query) {
+    return new Promise(resolve => {
+      const cb = "qmModeArt_" + Date.now() + "_" + (++seq);
+      const script = document.createElement("script");
+      let timer;
+      const finish = data => { clearTimeout(timer); script.remove(); delete window[cb]; resolve(data?.data || []); };
+      window[cb] = finish;
+      script.onerror = () => finish(null);
+      timer = setTimeout(() => finish(null), 6500);
+      script.src = "https://api.deezer.com/" + path + "?q=" + encodeURIComponent(query) + "&limit=50&output=jsonp&callback=" + cb;
+      document.head.appendChild(script);
+    });
+  }
+  async function load(img) {
     const {kind,name,album} = img.dataset;
-    const cb = "qmModeArt_" + Date.now() + "_" + (++seq);
-    const script = document.createElement("script");
-    let timer;
-    const clean = () => { clearTimeout(timer); script.remove(); delete window[cb]; };
-    window[cb] = payload => {
-      const item = payload?.data?.find(x => kind === "artist" ? norm(x.name) === norm(name) : norm(x.title) === norm(album) && norm(x.artist?.name) === norm(name));
-      const url = kind === "artist" ? (item?.picture_big || item?.picture_medium) : (item?.cover_big || item?.cover_medium);
-      if (url) { img.onload = () => { img.hidden = false; }; img.onerror = () => { img.hidden = true; }; img.src = url; }
-      clean();
-    };
-    script.onerror = clean;
-    timer = setTimeout(clean,12000);
-    script.src = "https://api.deezer.com/search/" + kind + "?q=" + encodeURIComponent(kind === "artist" ? name : 'artist:"'+name+'" album:"'+album+'"') + "&output=jsonp&callback=" + cb;
-    document.head.appendChild(script);
-  });
+    const show = url => new Promise(resolve => {
+      if (!url) return resolve(false);
+      img.onload = () => { img.hidden = false; resolve(true); };
+      img.onerror = () => resolve(false);
+      img.src = url;
+    });
+    if (kind === "artist") {
+      const items = await request("search/artist",name);
+      const item = items.find(x => norm(x.name) === norm(name));
+      await show(item?.picture_xl || item?.picture_big || item?.picture_medium);
+      return;
+    }
+    const alternatives = name === "Rihanna" ? [["ANTI","Work"],["Loud","Only Girl (In The World)"]] : name === "Ninho" ? [["NI","Eurostar"],["Destin","La vie qu'on mène"]] : [["DNK","Baby"]];
+    for (const [title,track] of alternatives) {
+      const albums = await request("search/album",name+" "+title);
+      const match = albums.find(x => norm(x.artist?.name) === norm(name) && (norm(x.title) === norm(title) || norm(x.title).startsWith(norm(title)+" (")));
+      if (await show(match?.cover_xl || match?.cover_big || match?.cover_medium)) return;
+      const tracks = await request("search",'artist:"'+name+'" track:"'+track+'"');
+      const song = tracks.find(x => norm(x.artist?.name) === norm(name) && norm(x.album?.title).startsWith(norm(title)));
+      if (await show(song?.album?.cover_xl || song?.album?.cover_big || song?.album?.cover_medium)) return;
+    }
+  }
+  document.querySelectorAll("#modeSelection .qm-mode-art img").forEach(load);
 })();
 </script>
 </body>
