@@ -69,6 +69,15 @@
       #modeSelection .qm-mode-play { position:relative; }
       @media(max-width:700px){#modeSelection .mode-card{min-height:320px;} }
       @media(prefers-reduced-motion:reduce){#modeSelection .qm-mode-art img{transition:none;}}
+     
+      #modeSelection .qm-genre-motion { position:absolute; inset:0; display:grid; place-items:center; overflow:hidden; background:radial-gradient(ellipse at 50% 35%,rgba(151,77,221,.22),transparent 72%); }
+      #modeSelection .qm-genre-motion > span { grid-area:1/1; font-size:clamp(2.4rem,5.6vw,5rem); font-weight:900; letter-spacing:-.06em; white-space:nowrap; color:#c28aef; opacity:0; transform:translateY(12px); animation:qmGenreWord 15s infinite; }
+      #modeSelection .qm-genre-motion > span:nth-child(2){animation-delay:3s;color:#a875dd;}
+      #modeSelection .qm-genre-motion > span:nth-child(3){animation-delay:6s;color:#d0a4f5;}
+      #modeSelection .qm-genre-motion > span:nth-child(4){animation-delay:9s;color:#b57be9;}
+      #modeSelection .qm-genre-motion > span:nth-child(5){animation-delay:12s;font-size:clamp(1.9rem,4vw,3.5rem);}
+      @keyframes qmGenreWord {0%{opacity:0;transform:translateY(12px)} 4%,15%{opacity:.82;transform:translateY(-12px)} 20%,100%{opacity:0;transform:translateY(-28px)}}
+      @media(prefers-reduced-motion:reduce){#modeSelection .qm-genre-motion > span{animation:none;}#modeSelection .qm-genre-motion > span:first-child{opacity:.82;transform:translateY(-12px);}}
     </style>
   </head>
   <body>
@@ -97,7 +106,7 @@
         <p class="mode-intro">Des classiques incontournables aux hits du moment, teste ta culture musicale.</p>
         <div class="mode-cards">
           <button class="mode-card questions-mode" type="button" data-open-mode="questions">
-            <span class="qm-mode-art" aria-hidden="true"><span class="qm-vinyl"></span></span>
+            <span class="qm-mode-art" aria-hidden="true"><span class="qm-genre-motion"><span>RAP</span><span>R&amp;B</span><span>AFRO</span><span>POP</span><span>VARIÉTÉ FR</span></span></span>
             <span class="mode-card-copy"><strong><span aria-hidden="true">♫</span> Blind test par genre</strong><span>Reconnais les morceaux et prouve que tu maîtrises ton genre préféré.</span></span>
             <span class="qm-mode-play">Jouer <span aria-hidden="true">→</span></span>
           </button>
