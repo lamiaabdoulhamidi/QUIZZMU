@@ -30,6 +30,15 @@
       /* Récapitulatif : conserver uniquement la couleur de chaque ligne. */
       .qm-song-recap .qm-song-recap-result { display: none !important; }
 
+      /* Présentation commune des cartes artistes. */
+      #artistStartScreen .artist-card { align-items: center; text-align: center; gap: 16px; min-height: 0; }
+      #artistStartScreen .artist-card-copy { width: 100%; }
+      #artistStartScreen .artist-card-copy h3 { margin: 0; }
+      #artistStartScreen .artist-card-copy > p { display: none; }
+      #artistStartScreen .artist-start-button { width: 100%; }
+      #artistStartScreen .qm-artist-portrait { display: block; width: clamp(100px, 16vw, 170px); aspect-ratio: 1; object-fit: cover; border-radius: 50%; margin: 0 auto 14px; }
+      #artistStartScreen .qm-artist-portrait[hidden] { display: none; }
+
       /* Afficher immédiatement le contenu de l'accueil. */
       #welcomeScreen .welcome-content, #welcomeScreen .welcome-content > * { animation: none !important; opacity: 1; }
     </style>
@@ -98,7 +107,7 @@
             </div></div>
           </div>
         </section>
-        <section id="artistStartScreen" class="panel artist-view hidden" aria-labelledby="artistTitle"><div class="panel-content artist-intro"><button class="artist-back-button mode-directory-back" style="display: none;" type="button">← Retour</button><h2 id="artistTitle">Choisis ton artiste</h2><p class="artist-directory-intro">Chaque artiste a sa rubrique et ses propres questions. Choisis un quiz pour commencer.</p>
+        <section id="artistStartScreen" class="panel artist-view hidden" aria-labelledby="artistTitle"><div class="panel-content artist-intro"><button class="artist-back-button mode-directory-back" style="display: none;" type="button">← Retour</button><h2 id="artistTitle">Spécial Artiste</h2><p class="artist-directory-intro">Connais-tu vraiment tes artistes préférés ? De leurs plus grands hits aux anecdotes sur leur parcours, relève le défi en 10 questions !</p>
         <div class="artist-cards">
           <article class="artist-card" aria-labelledby="beyonceCardTitle"><div class="artist-card-copy"><p class="eyebrow">QUIZ ARTISTE · 10 QUESTIONS</p><h3 id="beyonceCardTitle">Beyoncé</h3><p>6 blind tests et 4 questions de culture musicale.</p></div><button id="startBeyonceButton" class="primary-btn artist-start-button" type="button">Jouer le quiz Beyoncé</button></article>
           <article class="artist-card" aria-labelledby="michaelCardTitle"><div class="artist-card-copy"><p class="eyebrow">QUIZ ARTISTE · 10 QUESTIONS</p><h3 id="michaelCardTitle">Michael Jackson</h3><p>6 blind tests et 4 questions de culture musicale.</p></div><button id="startMichaelButton" class="primary-btn artist-start-button" type="button">Jouer le quiz Michael Jackson</button></article>
@@ -259,5 +268,62 @@ record(el,key,score){ /* Records désactivés. */ }
     <script src="genre-answer-options.js?v=20261201recap"></script>
     <script src="genre-setup.js?v=20261123"></script>
     <script src="ambient.js?v=20261124wavefade"></script>
+  <script>
+(() => {
+  const directory = document.getElementById("artistStartScreen");
+  const cards = directory?.querySelector(".artist-cards");
+  if (!cards) return;
+  const intro = directory.querySelector(".artist-directory-intro");
+  const description = "Connais-tu vraiment tes artistes préférés ? De leurs plus grands hits aux anecdotes sur leur parcours, relève le défi en 10 questions !";
+  const seen = new WeakSet();
+  let sequence = 0;
+  function portrait(name, image) {
+    const callback = "qmArtistPortrait_" + Date.now() + "_" + (++sequence);
+    const script = document.createElement("script");
+    let timer;
+    function cleanup() {
+      clearTimeout(timer);
+      script.remove();
+      delete window[callback];
+    }
+    window[callback] = payload => {
+      const normalize = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+      const artist = payload?.data?.find(item => normalize(item.name) === normalize(name));
+      const url = artist?.picture_big || artist?.picture_medium || artist?.picture;
+      if (url) {
+        image.onload = () => { image.hidden = false; };
+        image.onerror = () => { image.hidden = true; };
+        image.src = url;
+      }
+      cleanup();
+    };
+    script.onerror = cleanup;
+    timer = setTimeout(cleanup, 12000);
+    script.src = "https://api.deezer.com/search/artist?q=" + encodeURIComponent(name) + "&output=jsonp&callback=" + encodeURIComponent(callback);
+    document.head.appendChild(script);
+  }
+  function refresh() {
+    if (intro && intro.textContent !== description) intro.textContent = description;
+    if (directory.classList.contains("hidden")) return;
+    cards.querySelectorAll(".artist-card").forEach(card => {
+      if (seen.has(card)) return;
+      const copy = card.querySelector(".artist-card-copy");
+      const heading = copy?.querySelector("h3");
+      const name = heading?.textContent.trim();
+      if (!name) return;
+      seen.add(card);
+      copy.querySelectorAll("p").forEach(p => p.remove());
+      const image = document.createElement("img");
+      image.className = "qm-artist-portrait";
+      image.alt = "Portrait de " + name;
+      image.hidden = true;
+      copy.prepend(image);
+      portrait(name, image);
+    });
+  }
+  new MutationObserver(refresh).observe(directory, {subtree:true, childList:true, attributes:true, attributeFilter:["class"]});
+  refresh();
+})();
+</script>
   </body>
 </html>
