@@ -78,7 +78,19 @@
       #modeSelection .qm-genre-motion > span:nth-child(5){animation-delay:12s;font-size:clamp(1.9rem,4vw,3.5rem);}
       @keyframes qmGenreWord {0%{opacity:0;transform:translateY(12px)} 4%,15%{opacity:.82;transform:translateY(-12px)} 20%,100%{opacity:0;transform:translateY(-28px)}}
       @media(prefers-reduced-motion:reduce){#modeSelection .qm-genre-motion > span{animation:none;}#modeSelection .qm-genre-motion > span:first-child{opacity:.82;transform:translateY(-12px);}}
-    </style>
+     
+#modeSelection .mode-card {background:linear-gradient(150deg,#34204c,#20102f);border-color:rgba(183,105,244,.32);}
+#modeSelection .mode-card-copy {width:100%;display:flex;flex-direction:column;justify-content:flex-start;min-height:84px;}
+#modeSelection .mode-card-copy > span:last-child {min-height:42px;}
+#modeSelection .artist-mode .qm-mode-art {background:#593477;}
+#modeSelection .artist-mode .qm-mode-art img {filter:grayscale(1) contrast(.85);mix-blend-mode:luminosity;}
+#modeSelection .artist-mode .qm-mode-art img.qm-active {opacity:.68;}
+#modeSelection .qm-genre-motion {background:radial-gradient(ellipse at 50% 35%,#65368a66,transparent 75%);}
+#modeSelection .qm-genre-motion > span {animation:qmGenreWheel 15s linear infinite;font-style:italic;font-size:clamp(2rem,4.4vw,4rem);color:#bf75f3;}
+#modeSelection .qm-genre-motion > span:nth-child(5){font-size:clamp(1.5rem,3vw,2.7rem);}
+@keyframes qmGenreWheel {0%,100%{opacity:1;transform:translateY(-28px) scale(1)} 16%{opacity:.25;transform:translateY(-100px) scale(.8)} 20%,79%{opacity:0;transform:translateY(100px) scale(.8)} 80%{opacity:.25;transform:translateY(44px) scale(.8)}}
+@media(prefers-reduced-motion:reduce){#modeSelection .qm-genre-motion > span{animation:none;}#modeSelection .qm-genre-motion > span:first-child{opacity:1;transform:translateY(-28px);}}
+</style>
   </head>
   <body>
     <canvas id="soundscape" aria-hidden="true"></canvas>
