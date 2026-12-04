@@ -40,13 +40,13 @@
     body.quizzmu-results-mode .rnb-deezer-panel,
     body.quizzmu-results-mode .afro-deezer-panel,
     body.quizzmu-results-mode .variete-deezer-panel {
-      padding-top: clamp(48px, 9vh, 100px) !important;
+      padding-top: clamp(16px, 3vh, 32px) !important;
       padding-bottom: 28px !important;
       min-height: 55vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       text-align: center;
     }
     body.quizzmu-results-mode .rap-final-area,
@@ -58,15 +58,17 @@
     }
     body.quizzmu-results-mode #artistEndScreen .panel-content,
     body.quizzmu-results-mode .artist-view:has([data-final-score]) .panel-content {
-      padding-top: clamp(44px, 9vh, 100px);
+      padding-top: clamp(16px, 3vh, 32px);
       padding-bottom: clamp(44px, 9vh, 100px);
       min-height: 55vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
     }
 
+    body.quizzmu-results-mode .genre-free-final-area { padding-top: clamp(16px, 3vh, 32px); }
+    body.quizzmu-results-mode :is([class*="-final-area"], #artistEndScreen, .artist-view:has([data-final-score])) .badge { display: none !important; }
     .quizzmu-final-message {
       margin: 12px 0 0;
       color: #e9c8ff;
@@ -311,6 +313,10 @@
       visibleResult = true;
       const score = getScore(scoreElement);
       if (!score) return;
+      const heading = resultScreen.querySelector("h2, h3");
+      if (heading && heading.textContent !== "Partie terminée !") heading.textContent = "Partie terminée !";
+      const label = `Ton score final : ${score.score} / ${score.maximum}`;
+      if (scoreElement.textContent !== label) scoreElement.textContent = label;
       const key = `${score.score}/${score.maximum}`;
       if (activeScreens.get(resultScreen) && completedScreens.get(resultScreen) === key) return;
       activeScreens.set(resultScreen, true);
