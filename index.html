@@ -42,20 +42,21 @@
       /* Afficher immédiatement le contenu de l'accueil. */
       #welcomeScreen .welcome-content, #welcomeScreen .welcome-content > * { animation: none !important; opacity: 1; }
     /* Cartes de choix illustrées par Deezer, sans modifier la navigation. */
-      #modeSelection .mode-selection-inner { width: min(1120px,100%); max-width:1120px; }
-      #modeSelection .mode-cards { margin-top:32px; gap:20px; }
-      #modeSelection .mode-card { flex-direction:column; align-items:center; text-align:center; gap:16px; padding:24px 20px; min-height:0; overflow:hidden; background:linear-gradient(155deg,rgba(132,65,191,.19),rgba(99,43,157,.09) 75%,rgba(99,43,157,.03)); border:1px solid rgba(189,105,255,.09); box-shadow:none; }
+      #modeSelection .mode-selection-inner { width: min(920px,100%); max-width:920px; }
+      #modeSelection .mode-cards { margin-top:26px; gap:22px; }
+      #modeSelection .mode-card { flex-direction:column; align-items:center; text-align:center; gap:12px; padding:18px 18px; min-height:0; overflow:hidden; background:linear-gradient(155deg,rgba(132,65,191,.19),rgba(99,43,157,.09) 75%,rgba(99,43,157,.03)); border:1px solid rgba(189,105,255,.09); box-shadow:none; }
       #modeSelection .mode-card:hover { background:linear-gradient(155deg,rgba(132,65,191,.27),rgba(99,43,157,.10)); border-color:rgba(189,105,255,.28); box-shadow:none; }
       #modeSelection .mode-card::after { display:none; }
-      #modeSelection .qm-mode-art { display:flex; align-items:center; justify-content:center; width:100%; min-height:clamp(110px,16vw,200px); padding:12px 10px; isolation:isolate; }
-      #modeSelection .qm-mode-art img { width:34%; max-width:172px; aspect-ratio:1; object-fit:cover; border-radius:12px; border:1px solid #76518f; transform:rotate(-9deg); }
+      #modeSelection .qm-mode-art { display:flex; align-items:center; justify-content:center; width:100%; min-height:clamp(100px,13vw,160px); padding:8px 10px; isolation:isolate; }
+      #modeSelection .qm-mode-art img { width:34%; max-width:132px; aspect-ratio:1; object-fit:cover; border-radius:12px; border:1px solid #76518f; transform:rotate(-9deg); }
       #modeSelection .qm-mode-art img[hidden] { display:none; }
       #modeSelection .qm-mode-art img:nth-child(2) { transform:translateY(-9px); z-index:2; margin-inline:-5%; }
       #modeSelection .qm-mode-art img:nth-child(3) { transform:rotate(9deg); }
-      #modeSelection .artist-mode .qm-mode-art img { aspect-ratio:4/5; }
-      #modeSelection .mode-card-copy { align-items:center; flex:1; }
+      #modeSelection .artist-mode .qm-mode-art img { aspect-ratio:1; }
+      #modeSelection .mode-card-copy { align-items:center; flex:1; gap:8px; }
+      #modeSelection .mode-card-copy strong { font-size:clamp(1.35rem,2.4vw,1.8rem); }
       #modeSelection .mode-card-copy > span:last-child { max-width:390px; }
-      #modeSelection .qm-mode-play { display:inline-flex; gap:12px; align-items:center; justify-content:center; background:#a64ee8; color:white; border-radius:999px; padding:12px 38px; font-weight:700; }
+      #modeSelection .qm-mode-play { display:inline-flex; gap:12px; align-items:center; justify-content:center; background:#a64ee8; color:white; border-radius:999px; padding:10px 32px; font-weight:700; }
       @media(max-width:700px) { #modeSelection .mode-cards { grid-template-columns:1fr; } #modeSelection .qm-mode-art { min-height:100px; } #modeSelection .qm-mode-art img { max-width:125px; } }
     </style>
   </head>
@@ -91,7 +92,7 @@
           </button>
           <button class="mode-card artist-mode" type="button" data-open-mode="artist">
             <span class="qm-mode-art" aria-hidden="true"><img hidden alt="" data-kind="artist" data-name="Michael Jackson" /><img hidden alt="" data-kind="artist" data-name="Beyoncé" /><img hidden alt="" data-kind="artist" data-name="Drake" /></span>
-            <span class="mode-card-copy"><strong><span aria-hidden="true">✦</span> Spécial Artiste</strong><span>Tu connais leurs hits, mais connais-tu vraiment leurs univers ?</span></span>
+            <span class="mode-card-copy"><strong><span aria-hidden="true">✦</span> Spécial Artiste</strong><span>Plongez dans l’univers d’un de vos artistes préférés.</span></span>
             <span class="qm-mode-play">Jouer <span aria-hidden="true">→</span></span>
           </button>
         </div>
