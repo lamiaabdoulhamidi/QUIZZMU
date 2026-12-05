@@ -90,6 +90,24 @@
 #modeSelection .qm-genre-motion > span:nth-child(5){font-size:clamp(1.5rem,3vw,2.7rem);}
 @keyframes qmGenreWheel {0%,100%{opacity:1;transform:translateY(-28px) scale(1)} 16%{opacity:.25;transform:translateY(-100px) scale(.8)} 20%,79%{opacity:0;transform:translateY(100px) scale(.8)} 80%{opacity:.25;transform:translateY(44px) scale(.8)}}
 @media(prefers-reduced-motion:reduce){#modeSelection .qm-genre-motion > span{animation:none;}#modeSelection .qm-genre-motion > span:first-child{opacity:1;transform:translateY(-28px);}}
+/* Mode selection — dark music artwork */
+#modeSelection .mode-card {position:relative; isolation:isolate; align-items:flex-start; text-align:left; justify-content:flex-end; min-height:350px; padding:24px; gap:12px; border-radius:20px; border:1px solid #49335e; background:radial-gradient(ellipse at 100% 100%,#502078 0%,transparent 42%),#100b1b;}
+#modeSelection .mode-card:hover {background:radial-gradient(ellipse at 100% 100%,#62308d 0%,transparent 48%),#100b1b;border-color:#9461bf;}
+#modeSelection .qm-mode-art {height:100%;mask-image:none;-webkit-mask-image:none;z-index:-1;}
+#modeSelection .qm-mode-art::after {content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%,rgba(12,8,21,.2) 28%,#100b1bf0 65%,#100b1b55 100%);}
+#modeSelection .qm-vinyl {width:64%;top:-12%;left:5%;background:radial-gradient(circle,#100b1b 0 2%,#7331b4 3% 15%,#231435 16% 18%,transparent 19%),conic-gradient(from 25deg,#100b1b,#7435b8 14%,#100b1b 35%,#24103f 55%,#62329b 70%,#100b1b 90%),repeating-radial-gradient(circle,#171020 0 2px,#39234c 3px 4px);box-shadow:0 0 0 1px #4c326b;}
+#modeSelection .artist-mode .qm-mode-art {background:radial-gradient(ellipse at 65% 20%,#7331a5,#100b1b 70%);}
+#modeSelection .artist-mode .qm-mode-art img {object-position:center 25%;filter:grayscale(1) contrast(1.15);mix-blend-mode:luminosity;}
+#modeSelection .artist-mode .qm-mode-art img.qm-active {opacity:.78;}
+#modeSelection .mode-card-copy {align-items:flex-start;min-height:0;gap:8px;}
+#modeSelection .mode-card-copy strong {font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.05;max-width:250px;}
+#modeSelection .mode-card-copy > span:last-child {min-height:0;color:#d0c5da;}
+#modeSelection .qm-mode-label {color:#b77aee;font-size:.7rem;font-weight:800;letter-spacing:.18em;}
+#modeSelection .qm-mode-tags {display:flex;flex-wrap:wrap;gap:5px;position:relative;}
+#modeSelection .qm-mode-tags span {font-size:.68rem;padding:4px 8px;border:1px solid #ffffff30;border-radius:999px;color:#e5dced;}
+#modeSelection .qm-mode-play {background:#943be0;padding:10px 24px;}
+#modeSelection .artist-mode .qm-mode-play {background:#f4eff9;color:#17101e;}
+@media(max-width:700px){#modeSelection .mode-card{min-height:330px;padding:20px;}}
 </style>
   </head>
   <body>
@@ -118,13 +136,13 @@
         <p class="mode-intro">Des classiques incontournables aux hits du moment, teste ta culture musicale.</p>
         <div class="mode-cards">
           <button class="mode-card questions-mode" type="button" data-open-mode="questions">
-            <span class="qm-mode-art" aria-hidden="true"><span class="qm-genre-motion"><span>RAP</span><span>R&amp;B</span><span>AFRO</span><span>POP</span><span>VARIÉTÉ FR</span></span></span>
-            <span class="mode-card-copy"><strong><span aria-hidden="true">♫</span> Blind test par genre</strong><span>Reconnais les morceaux et prouve que tu maîtrises ton genre préféré.</span></span>
+            <span class="qm-mode-art" aria-hidden="true"><span class="qm-vinyl"></span></span>
+            <span class="qm-mode-label">MODE 01</span><span class="mode-card-copy"><strong>Blind test par genre</strong><span>Reconnais les morceaux et prouve que tu maîtrises ton genre préféré.</span></span><span class="qm-mode-tags"><span>Rap</span><span>R&amp;B</span><span>Afro</span><span>Variété FR</span><span>Pop</span></span>
             <span class="qm-mode-play">Jouer <span aria-hidden="true">→</span></span>
           </button>
           <button class="mode-card artist-mode" type="button" data-open-mode="artist">
             <span class="qm-mode-art" aria-hidden="true"><img hidden alt="" data-kind="artist" data-name="Beyoncé" /><img hidden alt="" data-kind="artist" data-name="Michael Jackson" /><img hidden alt="" data-kind="artist" data-name="Drake" /></span>
-            <span class="mode-card-copy"><strong><span aria-hidden="true">✦</span> Spécial Artiste</strong><span>Plongez dans l’univers d’un de vos artistes préférés.</span></span>
+            <span class="qm-mode-label">MODE 02</span><span class="mode-card-copy"><strong>Spécial artiste</strong><span>Plonge dans l’univers de tes artistes préférés et teste tes connaissances.</span></span><span class="qm-mode-tags"><span>Beyoncé</span><span>Drake</span><span>Rihanna</span><span>+ d’artistes</span></span>
             <span class="qm-mode-play">Jouer <span aria-hidden="true">→</span></span>
           </button>
         </div>
