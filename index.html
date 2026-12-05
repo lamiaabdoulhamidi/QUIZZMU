@@ -119,6 +119,10 @@
 #modeSelection .mode-card-copy > span{color:#ddd3e8!important;line-height:1.45!important;}
 #modeSelection .qm-mode-play{background:#943be0!important;color:white!important;align-self:flex-start!important;display:inline-flex!important;padding:10px 24px!important;}
 @media(max-width:700px){#modeSelection .mode-cards{grid-template-columns:1fr!important;}}
+#modeSelection .artist-mode .qm-mode-art {background:#100919!important;}
+#modeSelection .artist-mode .qm-mode-art img {position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 25%!important;filter:grayscale(1) contrast(1.05)!important;mix-blend-mode:normal!important;}
+#modeSelection .artist-mode .qm-mode-art img.qm-active {opacity:.85!important;}
+#modeSelection .artist-mode .qm-mode-art::after {background:linear-gradient(180deg,rgba(65,18,100,.18) 0%,rgba(16,9,25,.25) 35%,rgba(16,9,25,.92) 68%,#100919 100%)!important;}
 </style>
   </head>
   <body>
@@ -152,7 +156,7 @@
             <span class="qm-mode-play">Jouer <span aria-hidden="true">→</span></span>
           </button>
           <button class="mode-card artist-mode" type="button" data-open-mode="artist">
-            <span class="qm-mode-art" aria-hidden="true"><svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="stage"><stop stop-color="#8539bc"/><stop offset="1" stop-color="#100919"/></radialGradient></defs><rect width="300" height="240" fill="url(#stage)"/><g fill="#130b20" stroke="#9750c8" stroke-width="2"><path d="M190 27 C235 9 271 48 265 96 C285 132 257 150 280 201 L222 240 L153 240 C145 210 169 178 156 152 C141 120 165 103 156 75 C152 53 168 32 190 27Z"/><path d="M197 42 Q168 45 166 67 L154 83 L166 88 L162 96 Q165 110 181 111 L181 130 Q148 143 139 180 L126 240 H260 Q249 165 211 135 L207 108 Q231 76 212 49Z"/><path d="M155 177 L113 119 L86 99 L94 88 L126 106 L178 161" stroke-width="3"/><rect x="65" y="80" width="70" height="12" rx="6" transform="rotate(12 65 80)"/><ellipse cx="65" cy="85" rx="13" ry="10"/></g><path d="M212 31 Q267 52 246 111 T265 193 M225 40 Q278 75 254 129" fill="none" stroke="#a65be1" stroke-width="3" opacity=".65"/></svg></span>
+            <span class="qm-mode-art" aria-hidden="true"><img hidden alt="" data-kind="artist" data-name="Rihanna" /></span>
             <span class="qm-mode-label">MODE 02</span><span class="mode-card-copy"><strong>Spécial artiste</strong><span>Plonge dans l’univers de tes artistes préférés et teste tes connaissances.</span></span>
             <span class="qm-mode-play">Jouer <span aria-hidden="true">→</span></span>
           </button>
