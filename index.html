@@ -124,7 +124,8 @@
 #modeSelection .artist-mode .qm-mode-art img.qm-active {opacity:.85!important;}
 #modeSelection .artist-mode .qm-mode-art::after {background:linear-gradient(180deg,rgba(65,18,100,.18) 0%,rgba(16,9,25,.25) 35%,rgba(16,9,25,.92) 68%,#100919 100%)!important;}
 #modeSelection .questions-mode .qm-mode-art{background:url("https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1400&q=90") center right/cover no-repeat!important;} #modeSelection .questions-mode .qm-mode-art::after{background:linear-gradient(90deg,#10091999,transparent 85%),linear-gradient(180deg,transparent 30%,#10091955 65%,#100919cc 100%)!important;}#modeSelection .questions-mode .qm-mode-art{background:url("https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1400&q=90") center right/cover no-repeat!important;background-blend-mode:luminosity!important;background-color:#30243c!important;filter:none;} #modeSelection .questions-mode .qm-mode-art::after{background:linear-gradient(180deg,rgba(65,18,100,.18) 0%,rgba(16,9,25,.25) 35%,rgba(16,9,25,.92) 68%,#100919 100%)!important;}</style>
-  </head>
+  <link rel="stylesheet" href="pop-deezer.css?v=20261208" />
+</head>
   <body>
     <canvas id="soundscape" aria-hidden="true"></canvas>
     <div class="ambient-glow ambient-glow-one" aria-hidden="true"></div>
@@ -186,6 +187,7 @@
               <button class="genre-btn" type="button" data-genre="rnb">🎵 R&amp;B</button>
               <button class="genre-btn" type="button" data-genre="afro">🌍 Afro</button>
               <button class="genre-btn" type="button" data-genre="variete">🎶 Variété française</button>
+              <button class="genre-btn" type="button" data-genre="pop">🎧 Pop</button>
             </div></div>
           </div>
         </section>
@@ -346,6 +348,7 @@ record(el,key,score){ /* Records désactivés. */ }
     <script src="navigation.js?v=20261204results"></script>
     <script src="afro-deezer.js?v=20261203backupfix"></script>
     <script src="variete-deezer.js?v=20261203backupfix"></script>
+    <script src="pop-deezer.js?v=20261208"></script>
     <script src="genre-free-tracks.js"></script>
     <script src="genre-answer-options.js?v=20261201recap"></script>
     <script src="genre-setup.js?v=20261123"></script>
