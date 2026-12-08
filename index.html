@@ -125,11 +125,13 @@
 #modeSelection .artist-mode .qm-mode-art::after {background:linear-gradient(180deg,rgba(65,18,100,.18) 0%,rgba(16,9,25,.25) 35%,rgba(16,9,25,.92) 68%,#100919 100%)!important;}
 #modeSelection .questions-mode .qm-mode-art{background:url("https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1400&q=90") center right/cover no-repeat!important;} #modeSelection .questions-mode .qm-mode-art::after{background:linear-gradient(90deg,#10091999,transparent 85%),linear-gradient(180deg,transparent 30%,#10091955 65%,#100919cc 100%)!important;}#modeSelection .questions-mode .qm-mode-art{background:url("https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1400&q=90") center right/cover no-repeat!important;background-blend-mode:luminosity!important;background-color:#30243c!important;filter:none;} #modeSelection .questions-mode .qm-mode-art::after{background:linear-gradient(180deg,rgba(65,18,100,.18) 0%,rgba(16,9,25,.25) 35%,rgba(16,9,25,.92) 68%,#100919 100%)!important;}</style>
   <link rel="stylesheet" href="pop-deezer.css?v=20261208" />
-<style id="genre-card-preview">
-#startScreen > .panel-content .genre-picker .genre-btn {flex-direction:column;gap:14px;min-height:145px;padding:22px 10px;background:rgba(38,23,55,.72)!important;border:1px solid rgba(192,132,252,.22)!important;box-shadow:none!important;color:#eee5f7!important;transition:transform .2s,background .2s,border-color .2s;}
-#startScreen > .panel-content .genre-picker .genre-btn .genre-tile-icon{width:36px;height:36px;color:#bd8aed;flex:none;}
-#startScreen > .panel-content .genre-picker .genre-btn:hover,#startScreen > .panel-content .genre-picker .genre-btn:focus-visible{transform:translateY(-3px);background:#39224e!important;border-color:#b76aff!important;}
-@media(max-width:760px){#startScreen > .panel-content .genre-picker .genre-btn{min-height:110px;padding:14px 8px;gap:10px;}#startScreen > .panel-content .genre-picker .genre-btn .genre-tile-icon{width:30px;height:30px;}}
+
+<style id="genre-two-rows">
+#startScreen > .panel-content .genre-picker:has([data-genre=pop]){grid-template-columns:repeat(6,minmax(0,1fr));width:min(720px,100%);gap:12px;}
+#startScreen > .panel-content .genre-picker .genre-btn{grid-column:span 2;min-height:64px;}
+#startScreen > .panel-content .genre-picker [data-genre=variete]{grid-column:2 / span 2;}
+#startScreen > .panel-content .genre-picker [data-genre=pop]{grid-column:4 / span 2;}
+@media(max-width:560px){#startScreen > .panel-content .genre-picker:has([data-genre=pop]){gap:8px;}#startScreen > .panel-content .genre-picker .genre-btn{font-size:.82rem;padding:10px 5px;}}
 </style>
 </head>
   <body>
@@ -189,11 +191,11 @@
             <button class="artist-back-button mode-directory-back" style="display: none;" type="button">← Retour</button>
             <div class="hero-intro"><span class="badge glow">PRÊT·E À JOUER ?</span><h2>Blind Test par genre</h2><p>Choisis ton genre musical pour commencer.</p></div>
             <div class="settings-block"><div class="genre-picker" aria-label="Choisir un genre de musique">
-              <button class="genre-btn" type="button" data-genre="rap"><svg class="genre-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg><span>Rap</span></button>
-              <button class="genre-btn" type="button" data-genre="rnb"><svg class="genre-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/></svg><span>R&amp;B</span></button>
-              <button class="genre-btn" type="button" data-genre="afro"><svg class="genre-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a16 16 0 0 1 0 20 16 16 0 0 1 0-20Z"/></svg><span>Afro</span></button>
-              <button class="genre-btn" type="button" data-genre="variete"><svg class="genre-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M7 7a7 7 0 0 1 5-2m5 12a7 7 0 0 1-5 2"/></svg><span>Variété française</span></button>
-              <button class="genre-btn" type="button" data-genre="pop"><svg class="genre-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="12" width="5" height="8" rx="2"/><rect x="16" y="12" width="5" height="8" rx="2"/></svg><span>Pop</span></button>
+              <button class="genre-btn active" type="button" data-genre="rap">🎤 Rap</button>
+              <button class="genre-btn" type="button" data-genre="rnb">🎵 R&amp;B</button>
+              <button class="genre-btn" type="button" data-genre="afro">🌍 Afro</button>
+              <button class="genre-btn" type="button" data-genre="variete">🎶 Variété française</button>
+              <button class="genre-btn" type="button" data-genre="pop">🎧 Pop</button>
             </div></div>
           </div>
         </section>
