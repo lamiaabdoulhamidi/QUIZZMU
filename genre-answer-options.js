@@ -1,6 +1,38 @@
 (() => {
 "use strict";
 const BANK=window.QuizzmuGenreFreeTracks||{};
+const VARIETE_HINTS={
+  "Pour que tu m'aimes encore": "Ce morceau de la chanteuse québécoise a été écrit et composé par Jean-Jacques Goldman.",
+  "Dernière danse": "Ce morceau est le premier single de cette chanteuse, également connue pour « Tourner dans le vide ».",
+  "Je te donne": "Ce morceau est chanté en français et en anglais, en duo avec Michael Jones.",
+  "Allumer le feu": "Ce morceau a été écrit par Zazie pour le célèbre rockeur français décédé en 2017.",
+  "Ella, elle l'a": "Ce morceau rend hommage à la chanteuse américaine Ella Fitzgerald.",
+  "La Bohème": "Ce morceau évoque les souvenirs de jeunesse à Montmartre d’un célèbre chanteur français d’origine arménienne.",
+  "Avenir": "Cette chanteuse a été révélée par The Voice et a joué dans le film La Famille Bélier.",
+  "La Vie en rose": "Cette chanteuse emblématique de la chanson française, surnommée « La Môme », est également connue pour « Non, je ne regrette rien ».",
+  "Place des grands hommes": "Ce morceau raconte les retrouvailles d’un groupe d’amis dix ans plus tard.",
+  "L'Aziza": "Ce morceau dénonce le racisme. Son interprète est décédé dans un accident d’hélicoptère en 1986.",
+  "Je l'aime à mourir": "Ce morceau a notamment été repris par Shakira.",
+  "Désenchantée": "Ce morceau sorti en 1991 est l’un des plus grands succès de la chanteuse, également connue pour « Libertine ».",
+  "Savoir aimer": "Dans le clip de ce morceau, le chanteur utilise la langue des signes.",
+  "Le Paradis blanc": "Ce chanteur, mari de France Gall, a également composé la comédie musicale Starmania avec Luc Plamondon.",
+  "Joe le taxi": "La chanteuse n’avait que 14 ans lorsque ce morceau est sorti.",
+  "On s'attache": "Ce chanteur s’est fait connaître grâce à la comédie musicale Le Roi Soleil.",
+  "Je veux": "Dans ce morceau, la chanteuse explique que l’argent et le luxe ne font pas son bonheur.",
+  "La Maladie d'amour": "Ce chanteur est également connu pour son morceau « Les Lacs du Connemara ».",
+  "En apesanteur": "Ce morceau raconte une rencontre dans un ascenseur.",
+  "À fleur de toi": "Cette chanteuse a réalisé de nombreuses collaborations avec Slimane.",
+  "Foule sentimentale": "Dans ce morceau, le chanteur critique la société de consommation.",
+  "La Javanaise": "L’interprète de ce morceau a formé un couple emblématique avec Jane Birkin.",
+  "Tous les garçons et les filles": "Ce morceau sorti en 1962 évoque la solitude d’une jeune fille qui rêve de connaître l’amour.",
+  "Lettre à France": "Ce morceau évoque le manque de son pays alors que le chanteur vit aux États-Unis.",
+  "Ne me quitte pas": "Ce célèbre chanteur belge, décédé en 1978, est également connu pour « Amsterdam ».",
+  "L'Aigle noir": "L’interprète de ce morceau était surnommée « La Dame en noir ».",
+  "Osez Joséphine": "Ce chanteur est également connu pour son morceau « Gaby oh Gaby ».",
+  "Amoureuse": "Cette chanteuse a été mariée au chanteur américain Stephen Stills.",
+  "Week-end à Rome": "Le titre fait référence à un court séjour dans la capitale italienne.",
+  "Un homme heureux": "Ce morceau est principalement accompagné au piano et figure sur l’album Sheller en solitaire."
+};
 const AFRO_HINTS={
   "AZAMAN": "Ce morceau est extrait de l’album HEIS, sorti en 2024.",
   "Last Last": "Ce morceau reprend un sample de He Wasn’t Man Enough de Toni Braxton.",
@@ -141,7 +173,7 @@ function finish(_ok,timeout=false){if(!live()||s.done||!s.song)return;s.done=tru
 async function question(){if(!live())return;stop();s.done=false;s.started=false;s.hints=0;s.artistFound=false;s.titleFound=false;s.remaining=25;clock();guessInput.value="";showFound();guessInput.disabled=true;submitButton.disabled=true;hint.disabled=true;skip.disabled=true;hint.textContent="💡 Indice (−2 pts)";$("[data-h1]").classList.add("hidden");$("[data-h2]").classList.add("hidden");$("[data-help]").classList.add("hidden");const feedback=$("[data-feedback]");feedback.textContent="";const oldReveal=el.querySelector(".genre-answer-reveal");if(oldReveal){oldReveal.before(feedback);oldReveal.remove();}s.track=null;next.classList.add("hidden");play.disabled=true;play.textContent="Chargement…";$("[data-round]").textContent="Question "+(s.index+1)+" / "+s.songs.length;$("[data-score]").textContent=s.score+" / 100";s.song=s.songs[s.index];status("Recherche de l’extrait sur Deezer…");const song=s.song;try{const track=await preview(song);if(!live()||s.song!==song)return;s.track=track;audio.src=track.preview;audio.load();play.disabled=false;play.textContent="▶ Lire l’extrait";guessInput.disabled=false;submitButton.disabled=false;hint.disabled=true;skip.disabled=false;status("Extrait prêt. Lance la lecture pour démarrer les 25 secondes.","success");}catch{if(!live())return;status("Extrait indisponible. Recherche d’un autre morceau…","error");s.songs.splice(s.index,1);if(s.songs.length===0){status("Aucun extrait disponible. Réessaie plus tard.","error");next.textContent="Réessayer →";next.classList.remove("hidden");return;}if(s.index>=s.songs.length)s.index=0;question();}}
 function final(){stop();const recap=$("[data-recap]");recap.replaceChildren(...s.results.map((item,index)=>{const row=document.createElement('div');row.className='qm-song-recap-row '+(item.correct?'is-correct':'is-incorrect');const image=document.createElement('img');image.className='qm-song-recap-cover';image.alt='Pochette de '+item.title;image.loading='lazy';if(item.coverUrl)image.src=item.coverUrl;else image.hidden=true;const copy=document.createElement('span');copy.className='qm-song-recap-copy';const title=document.createElement('strong');title.textContent=item.title;const artist=document.createElement('small');artist.textContent=item.artist;copy.append(title,artist);const result=document.createElement('span');result.className='qm-song-recap-result';result.textContent=item.correct?'✓':'✕';row.append(image,copy,result);row.setAttribute('aria-label','Morceau '+(index+1)+' : '+item.title+', '+(item.correct?'bonne réponse':'mauvaise réponse'));return row;}));$("[data-game]").classList.add("hidden");$(".genre-free-hud").classList.add("hidden");$("[data-final-score]").textContent="Ton score final : "+s.score+" / 100 points.";window.QMProgress?.record($("[data-final-score]"),"free:"+g+":"+l,s.score);$("[data-final]").classList.remove("hidden");window.scrollTo(0,0);}
 $("form").onsubmit=e=>{e.preventDefault();if(!live()||s.done||!s.song||!s.started){if(!s.started)status("Lance l’extrait pour commencer.","error");return;}const guess=guessInput.value.trim();if(!guess)return;let found=false;if(!s.artistFound&&matchesPart(guess,s.song.artist)){s.artistFound=true;found=true;}if(!s.titleFound&&matchesPart(guess,s.song.title)){s.titleFound=true;found=true;}guessInput.value="";showFound();if(s.artistFound&&s.titleFound){finish(true);return;}status(found?"Bien joué ! Continue pour trouver l’autre réponse.":"Pas encore, essaie une autre réponse.",found?"success":"error");};skip.onclick=()=>finish(false,true);
-hint.onclick=()=>{if(!live()||s.done||!s.song||!s.started||s.hints>=1)return;s.hints=1;$("[data-help]").classList.remove("hidden");$("[data-h1]").textContent="Indice : "+((s.g==="rap" && RAP_HINTS[s.song.title]) || (s.g==="rnb" && RNB_HINTS[s.song.title]) || (s.g==="afro" && (s.l==="moyen" && s.song.title==="Johnny" ? "Cette chanteuse nigériane est également connue pour son morceau « Tangerine »." : AFRO_HINTS[s.song.title])) || (s.titleFound?"L’artiste commence par « "+s.song.artist.charAt(0).toUpperCase()+" ».":mask(s.song.title)));$("[data-h1]").classList.remove("hidden");hint.textContent="💡 Indice utilisé (−2 pts)";hint.disabled=true;};
+hint.onclick=()=>{if(!live()||s.done||!s.song||!s.started||s.hints>=1)return;s.hints=1;$("[data-help]").classList.remove("hidden");$("[data-h1]").textContent="Indice : "+((s.g==="rap" && RAP_HINTS[s.song.title]) || (s.g==="rnb" && RNB_HINTS[s.song.title]) || (s.g==="variete" && VARIETE_HINTS[s.song.title]) || (s.g==="afro" && (s.l==="moyen" && s.song.title==="Johnny" ? "Cette chanteuse nigériane est également connue pour son morceau « Tangerine »." : AFRO_HINTS[s.song.title])) || (s.titleFound?"L’artiste commence par « "+s.song.artist.charAt(0).toUpperCase()+" ».":mask(s.song.title)));$("[data-h1]").classList.remove("hidden");hint.textContent="💡 Indice utilisé (−2 pts)";hint.disabled=true;};
 play.onclick=async()=>{if(s.done||play.disabled)return;if(!audio.paused){audio.pause();return;}try{await audio.play();startTimer();play.textContent="⏸ Pause";}catch{status("Impossible de lire cet extrait. Réessaie.","error");}};
 audio.onpause=()=>{if(live()&&!s.done)play.textContent="▶ Lire l’extrait";};
 audio.onended=()=>{if(live()&&!s.done)play.textContent="▶ Réécouter l’extrait";};
