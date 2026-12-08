@@ -522,5 +522,133 @@ window.QuizzmuGenreFreeTracks = {
         "artist": "William Sheller"
       }
     ]
-  }
+  },
+  "pop": {
+  "facile": [
+    {
+      "title": "Billie Jean",
+      "artist": "Michael Jackson"
+    },
+    {
+      "title": "Poker Face",
+      "artist": "Lady Gaga"
+    },
+    {
+      "title": "Toxic",
+      "artist": "Britney Spears"
+    },
+    {
+      "title": "Roar",
+      "artist": "Katy Perry"
+    },
+    {
+      "title": "Uptown Funk",
+      "artist": "Mark Ronson"
+    },
+    {
+      "title": "Hello",
+      "artist": "Adele"
+    },
+    {
+      "title": "Blinding Lights",
+      "artist": "The Weeknd"
+    },
+    {
+      "title": "Shake It Off",
+      "artist": "Taylor Swift"
+    },
+    {
+      "title": "Waka Waka (This Time for Africa)",
+      "artist": "Shakira"
+    },
+    {
+      "title": "Baby",
+      "artist": "Justin Bieber"
+    }
+  ],
+  "moyen": [
+    {
+      "title": "Bad Romance",
+      "artist": "Lady Gaga"
+    },
+    {
+      "title": "Thank U, Next",
+      "artist": "Ariana Grande"
+    },
+    {
+      "title": "Wrecking Ball",
+      "artist": "Miley Cyrus"
+    },
+    {
+      "title": "Chandelier",
+      "artist": "Sia"
+    },
+    {
+      "title": "Perfect",
+      "artist": "Ed Sheeran"
+    },
+    {
+      "title": "New Rules",
+      "artist": "Dua Lipa"
+    },
+    {
+      "title": "Payphone",
+      "artist": "Maroon 5"
+    },
+    {
+      "title": "Rude Boy",
+      "artist": "Rihanna"
+    },
+    {
+      "title": "Halo",
+      "artist": "Beyoncé"
+    },
+    {
+      "title": "Dark Horse",
+      "artist": "Katy Perry"
+    }
+  ],
+  "difficile": [
+    {
+      "title": "Human Nature",
+      "artist": "Michael Jackson"
+    },
+    {
+      "title": "Marry the Night",
+      "artist": "Lady Gaga"
+    },
+    {
+      "title": "Frozen",
+      "artist": "Madonna"
+    },
+    {
+      "title": "Overprotected",
+      "artist": "Britney Spears"
+    },
+    {
+      "title": "Freedom! '90",
+      "artist": "George Michael"
+    },
+    {
+      "title": "Time After Time",
+      "artist": "Cyndi Lauper"
+    },
+    {
+      "title": "Feel",
+      "artist": "Robbie Williams"
+    },
+    {
+      "title": "Beautiful",
+      "artist": "Christina Aguilera"
+    },
+    {
+      "title": "All Good Things (Come to an End)",
+      "artist": "Nelly Furtado"
+    },
+    {
+      "title": "Cool",
+      "artist": "Gwen Stefani"
+    }
+  ]
+}
 };
