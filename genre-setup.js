@@ -2,7 +2,7 @@
   "use strict";
   // Only the selection flow changes. Existing Deezer quizzes and QCM/free-answer
   // engines keep managing their own questions, scoring and timers.
-  const labels = { rap:"Rap", rnb:"R&B", afro:"Afro", variete:"Variété française" };
+  const labels = { pop:"Pop", rap:"Rap", rnb:"R&B", afro:"Afro", variete:"Variété française" };
   let current = null;
   const panelFor = genre => document.querySelector("." + genre + "-deezer-panel");
 
@@ -90,7 +90,7 @@
       window.setTimeout(() => window.setTimeout(() => openSetup(genre), 0), 0);
       return;
     }
-    if (event.target.closest(".rap-back-button,.rnb-back-button,.afro-back-button,.variete-back-button,#chooseModeBtn,[data-open-mode],.category-tab")) {
+    if (event.target.closest(".rap-back-button,.rnb-back-button,.afro-back-button,.variete-back-button,.pop-back-button,#chooseModeBtn,[data-open-mode],.category-tab")) {
       clearSetup();
     }
   }, true);
