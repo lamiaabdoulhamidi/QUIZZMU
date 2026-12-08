@@ -1,6 +1,37 @@
 (() => {
 "use strict";
 const BANK=window.QuizzmuGenreFreeTracks||{};
+const AFRO_HINTS={
+  "AZAMAN": "Ce morceau est extrait de l’album HEIS, sorti en 2024.",
+  "Last Last": "Ce morceau reprend un sample de He Wasn’t Man Enough de Toni Braxton.",
+  "Water": "Ce morceau d’une chanteuse sud-africaine est devenu viral grâce à une danse avec de l’eau.",
+  "Johnny": "Dans ce morceau, la chanteuse nigériane recherche un homme infidèle.",
+  "Fall": "Le titre signifie « tomber » en anglais.",
+  "Essence": "Ce morceau est une collaboration avec Tems et possède un remix avec Justin Bieber.",
+  "4 Kampé": "Ce morceau aux sonorités haïtiennes possède un remix avec Burna Boy.",
+  "Calm Down": "Ce morceau a connu un succès mondial grâce à sa collaboration avec Selena Gomez.",
+  "Love Nwantiti": "Ce morceau d’un artiste nigérian est devenu viral sur TikTok en 2021.",
+  "Magic in the Air": "Ce morceau est interprété par un groupe ivoirien également connu pour son titre Premier Gaou.",
+  "Ye": "Ce morceau a bénéficié d’un regain de visibilité grâce à un album de Kanye West portant le même nom.",
+  "Free Mind": "Cette chanteuse nigériane a également collaboré avec Wizkid et Drake.",
+  "Lonely at the Top": "Le titre évoque la solitude que l’on peut ressentir malgré le succès.",
+  "Soso": "Dans ce morceau, le chanteur nigérian demande à être libéré de sa douleur.",
+  "Peru": "Ce morceau est une collaboration avec le chanteur britannique Ed Sheeran.",
+  "Meuda": "L’artiste faisait auparavant partie du groupe 4Keus.",
+  "Eloko Oyo": "Ce morceau reprend une chanson de l’artiste congolais Mabele Elisi.",
+  "Personally": "Dans le clip, les deux frères rendent hommage à Michael Jackson.",
+  "Tanzania": "Ce morceau d’amapiano porte le nom d’un pays d’Afrique de l’Est.",
+  "Ojuelegba": "Le titre porte le nom d’un quartier de Lagos, au Nigeria.",
+  "Anybody": "Ce morceau est extrait de l’album African Giant, sorti en 2019.",
+  "Dumebi": "Ce morceau a contribué à révéler ce jeune artiste nigérian en 2019.",
+  "Bad Influence": "Le titre signifie « mauvaise influence » en anglais.",
+  "Sungba": "Ce morceau possède un remix en collaboration avec Burna Boy.",
+  "Koroba": "Cette chanteuse nigériane a également collaboré avec Brandy sur le morceau « Somebody’s Son ».",
+  "Leg Over": "Cet artiste nigérian a largement contribué à populariser le style Banku Music.",
+  "A Flyé": "Cet artiste congolais a débuté sa carrière au sein du Quartier Latin de Koffi Olomidé.",
+  "Jeje": "L’interprète de ce morceau est l’un des artistes tanzaniens les plus connus.",
+  "Sponono": "Ce morceau d’amapiano réunit notamment Wizkid, Burna Boy et Cassper Nyovest."
+};
 const RNB_HINTS={
   "Let Me Love You": "Le titre signifie « Laisse-moi t’aimer » en anglais.",
   "So Sick": "Dans ce morceau, le chanteur explique qu’il ne supporte plus d’écouter des chansons d’amour.",
@@ -110,7 +141,7 @@ function finish(_ok,timeout=false){if(!live()||s.done||!s.song)return;s.done=tru
 async function question(){if(!live())return;stop();s.done=false;s.started=false;s.hints=0;s.artistFound=false;s.titleFound=false;s.remaining=25;clock();guessInput.value="";showFound();guessInput.disabled=true;submitButton.disabled=true;hint.disabled=true;skip.disabled=true;hint.textContent="💡 Indice (−2 pts)";$("[data-h1]").classList.add("hidden");$("[data-h2]").classList.add("hidden");$("[data-help]").classList.add("hidden");const feedback=$("[data-feedback]");feedback.textContent="";const oldReveal=el.querySelector(".genre-answer-reveal");if(oldReveal){oldReveal.before(feedback);oldReveal.remove();}s.track=null;next.classList.add("hidden");play.disabled=true;play.textContent="Chargement…";$("[data-round]").textContent="Question "+(s.index+1)+" / "+s.songs.length;$("[data-score]").textContent=s.score+" / 100";s.song=s.songs[s.index];status("Recherche de l’extrait sur Deezer…");const song=s.song;try{const track=await preview(song);if(!live()||s.song!==song)return;s.track=track;audio.src=track.preview;audio.load();play.disabled=false;play.textContent="▶ Lire l’extrait";guessInput.disabled=false;submitButton.disabled=false;hint.disabled=true;skip.disabled=false;status("Extrait prêt. Lance la lecture pour démarrer les 25 secondes.","success");}catch{if(!live())return;status("Extrait indisponible. Recherche d’un autre morceau…","error");s.songs.splice(s.index,1);if(s.songs.length===0){status("Aucun extrait disponible. Réessaie plus tard.","error");next.textContent="Réessayer →";next.classList.remove("hidden");return;}if(s.index>=s.songs.length)s.index=0;question();}}
 function final(){stop();const recap=$("[data-recap]");recap.replaceChildren(...s.results.map((item,index)=>{const row=document.createElement('div');row.className='qm-song-recap-row '+(item.correct?'is-correct':'is-incorrect');const image=document.createElement('img');image.className='qm-song-recap-cover';image.alt='Pochette de '+item.title;image.loading='lazy';if(item.coverUrl)image.src=item.coverUrl;else image.hidden=true;const copy=document.createElement('span');copy.className='qm-song-recap-copy';const title=document.createElement('strong');title.textContent=item.title;const artist=document.createElement('small');artist.textContent=item.artist;copy.append(title,artist);const result=document.createElement('span');result.className='qm-song-recap-result';result.textContent=item.correct?'✓':'✕';row.append(image,copy,result);row.setAttribute('aria-label','Morceau '+(index+1)+' : '+item.title+', '+(item.correct?'bonne réponse':'mauvaise réponse'));return row;}));$("[data-game]").classList.add("hidden");$(".genre-free-hud").classList.add("hidden");$("[data-final-score]").textContent="Ton score final : "+s.score+" / 100 points.";window.QMProgress?.record($("[data-final-score]"),"free:"+g+":"+l,s.score);$("[data-final]").classList.remove("hidden");window.scrollTo(0,0);}
 $("form").onsubmit=e=>{e.preventDefault();if(!live()||s.done||!s.song||!s.started){if(!s.started)status("Lance l’extrait pour commencer.","error");return;}const guess=guessInput.value.trim();if(!guess)return;let found=false;if(!s.artistFound&&matchesPart(guess,s.song.artist)){s.artistFound=true;found=true;}if(!s.titleFound&&matchesPart(guess,s.song.title)){s.titleFound=true;found=true;}guessInput.value="";showFound();if(s.artistFound&&s.titleFound){finish(true);return;}status(found?"Bien joué ! Continue pour trouver l’autre réponse.":"Pas encore, essaie une autre réponse.",found?"success":"error");};skip.onclick=()=>finish(false,true);
-hint.onclick=()=>{if(!live()||s.done||!s.song||!s.started||s.hints>=1)return;s.hints=1;$("[data-help]").classList.remove("hidden");$("[data-h1]").textContent="Indice : "+((s.g==="rap" && RAP_HINTS[s.song.title]) || (s.g==="rnb" && RNB_HINTS[s.song.title]) || (s.titleFound?"L’artiste commence par « "+s.song.artist.charAt(0).toUpperCase()+" ».":mask(s.song.title)));$("[data-h1]").classList.remove("hidden");hint.textContent="💡 Indice utilisé (−2 pts)";hint.disabled=true;};
+hint.onclick=()=>{if(!live()||s.done||!s.song||!s.started||s.hints>=1)return;s.hints=1;$("[data-help]").classList.remove("hidden");$("[data-h1]").textContent="Indice : "+((s.g==="rap" && RAP_HINTS[s.song.title]) || (s.g==="rnb" && RNB_HINTS[s.song.title]) || (s.g==="afro" && (s.l==="moyen" && s.song.title==="Johnny" ? "Cette chanteuse nigériane est également connue pour son morceau « Tangerine »." : AFRO_HINTS[s.song.title])) || (s.titleFound?"L’artiste commence par « "+s.song.artist.charAt(0).toUpperCase()+" ».":mask(s.song.title)));$("[data-h1]").classList.remove("hidden");hint.textContent="💡 Indice utilisé (−2 pts)";hint.disabled=true;};
 play.onclick=async()=>{if(s.done||play.disabled)return;if(!audio.paused){audio.pause();return;}try{await audio.play();startTimer();play.textContent="⏸ Pause";}catch{status("Impossible de lire cet extrait. Réessaie.","error");}};
 audio.onpause=()=>{if(live()&&!s.done)play.textContent="▶ Lire l’extrait";};
 audio.onended=()=>{if(live()&&!s.done)play.textContent="▶ Réécouter l’extrait";};
