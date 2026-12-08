@@ -308,7 +308,7 @@
     });
     scoreBadge.textContent = `Score : ${score} / 100`;
     const heading = document.createElement("strong");
-    heading.textContent = timedOut ? "Temps écoulé !" : wasPassed ? "Question passée." : correct ? "Bonne réponse !" : "Réponse incorrecte.";
+    heading.textContent = timedOut ? "Temps écoulé !" : wasPassed ? "Question passée." : correct ? "Bonne réponse ! +10 points" : "Réponse incorrecte.";
     const details = document.createElement("p");
     details.textContent = question.type === "blindtest"
       ? `La bonne réponse : ${currentTrack?.title || question.title} — ${currentTrack?.artist?.name || artistCatalog[currentArtistId].name}.`
