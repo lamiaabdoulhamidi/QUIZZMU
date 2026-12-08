@@ -358,7 +358,7 @@
       if (normalize(answerText) === normalize(answerLabel(question))) button.classList.add("correct");
     });
     scoreBadge.textContent = `Score : ${score} / 100`;
-    answerFeedback.textContent = correct ? "Bonne réponse ! +1 point" : "Réponse incorrecte.";
+    answerFeedback.textContent = correct ? "Bonne réponse ! +10 points" : "Réponse incorrecte.";
     QuizzmuReactions.show(answerFeedback, correct, selectedButton);
     answerFeedback.className = `feedback rap-answer-feedback ${correct ? "success" : "error"}`;
     revealAndAdvance(question);
