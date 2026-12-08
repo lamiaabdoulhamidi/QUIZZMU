@@ -280,7 +280,68 @@
     }
   ]
 };
-  const FALLBACK_TRACKS = {facile:[],moyen:[],difficile:[]};
+  const FALLBACK_TRACKS = {
+  "facile": [
+    {
+      "title": "Thriller",
+      "artist": "Michael Jackson",
+      "wrong": [
+        "Bad",
+        "Beat It",
+        "Smooth Criminal"
+      ]
+    },
+    {
+      "title": "Firework",
+      "artist": "Katy Perry",
+      "wrong": [
+        "Roar",
+        "Teenage Dream",
+        "California Gurls"
+      ]
+    }
+  ],
+  "moyen": [
+    {
+      "title": "Diamonds",
+      "artist": "Rihanna",
+      "wrong": [
+        "Stay",
+        "Umbrella",
+        "Only Girl (In the World)"
+      ]
+    },
+    {
+      "title": "Alejandro",
+      "artist": "Lady Gaga",
+      "wrong": [
+        "Judas",
+        "Paparazzi",
+        "Telephone"
+      ]
+    }
+  ],
+  "difficile": [
+    {
+      "title": "Liberian Girl",
+      "artist": "Michael Jackson",
+      "wrong": [
+        "Human Nature",
+        "Dirty Diana",
+        "Stranger in Moscow"
+      ]
+    },
+    {
+      "title": "Say It Right",
+      "artist": "Nelly Furtado",
+      "wrong": [
+        "Maneater",
+        "Promiscuous",
+        "Try"
+      ]
+    }
+  ]
+};
   const LEVEL_LABELS = { facile: "Facile", moyen: "Moyen", difficile: "Difficile" };
   const popButton = document.querySelector('.genre-btn[data-genre="pop"]');
   const startScreen = document.getElementById("startScreen");
@@ -488,7 +549,7 @@
     questions[currentIndex] = {
       ...replacement,
       _fallbackIndex: fallbackIndex + 1,
-      options: shuffle([replacement, ...distractors])
+      options: shuffle([replacement, ...replacement.wrong.map(title => ({title, artist: replacement.artist}))])
     };
     showQuestion();
     return true;
