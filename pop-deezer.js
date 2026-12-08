@@ -675,20 +675,7 @@
     chooseModeButton.classList.remove("hidden");
   }
 
-  popButton.addEventListener("click", () => {
-    showPopScreen();
-    window.setTimeout(() => {
-      popScreen.querySelector(".genre-setup")?.remove();
-      const setup = document.createElement("div");
-      setup.className = "genre-setup";
-      setup.innerHTML = '<h2>Prépare ta partie</h2><p>Blind test Pop · Choisis ton niveau.</p><div class="genre-setup-field"><h3>Ton niveau</h3><div class="genre-setup-levels">'+Object.entries(LEVEL_LABELS).map(([key,label])=>'<button type="button" class="genre-setup-level '+(key==="facile"?"active":"")+'" data-pop-setup="'+key+'">'+label+'</button>').join("")+'</div></div><div class="genre-setup-field"><h3>Comment tu veux répondre ?</h3><div class="genre-setup-modes"><button type="button" class="genre-setup-mode active"><strong>🎵 QCM</strong><span>4 propositions</span></button></div></div><button type="button" class="primary-btn genre-setup-start">C’est parti ! →</button>';
-      popScreen.appendChild(setup);
-      popScreen.classList.add("genre-config-stage");
-      let level="facile";
-      setup.querySelectorAll("[data-pop-setup]").forEach(b=>b.onclick=()=>{level=b.dataset.popSetup;setup.querySelectorAll("[data-pop-setup]").forEach(x=>x.classList.toggle("active",x===b));});
-      setup.querySelector(".genre-setup-start").onclick=()=>{setup.remove();popScreen.classList.remove("genre-config-stage");startGame(level);window.scrollTo(0,0);};
-    },0);
-  });
+  popButton.addEventListener("click", showPopScreen);
   levelButtons.forEach((button) => button.addEventListener("click", () => startGame(button.dataset.popLevel)));
   audioButton.addEventListener("click", async () => {
     if (!currentTrack?.preview || answered) return;
