@@ -33,3 +33,8 @@
 }
 
 .genre-answer-reveal .pop-answer-feedback {flex:1 1 auto;min-width:0;margin:0;text-align:left;}
+
+.pop-deezer-panel > .pop-deezer-heading,.pop-deezer-panel > .pop-level-picker,.pop-deezer-panel > .pop-deezer-attribution {display:none!important;}
+#startScreen:has(> .pop-deezer-panel:not(.hidden)){background:transparent!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important;}
+#startScreen > .panel-content .genre-picker:has([data-genre=pop]){grid-template-columns:repeat(5,minmax(0,1fr));}
+@media(max-width:760px){#startScreen > .panel-content .genre-picker:has([data-genre=pop]){grid-template-columns:repeat(2,minmax(0,1fr));}}
