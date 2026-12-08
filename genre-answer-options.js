@@ -1,6 +1,38 @@
 (() => {
 "use strict";
 const BANK=window.QuizzmuGenreFreeTracks||{};
+const RNB_HINTS={
+  "Let Me Love You": "Le titre signifie « Laisse-moi t’aimer » en anglais.",
+  "So Sick": "Dans ce morceau, le chanteur explique qu’il ne supporte plus d’écouter des chansons d’amour.",
+  "Umbrella": "Le titre signifie « parapluie » en anglais.",
+  "No One": "L’interprète de ce morceau est une chanteuse américaine connue pour son talent au piano.",
+  "Crazy in Love": "Ce morceau est une collaboration entre la chanteuse et son mari, un couple emblématique du milieu musical.",
+  "Le temps": "Cet artiste a remporté Danse avec les stars en 2021.",
+  "Reine": "L’interprète de ce morceau est le petit frère de Gims.",
+  "À fleur de toi": "Cette chanteuse a réalisé de nombreuses collaborations avec Slimane.",
+  "Ma philosophie": "La chanteuse a été révélée par l’émission Nouvelle Star en 2004.",
+  "My Salsa": "Ce morceau est une collaboration avec le chanteur canadien Tory Lanez.",
+  "Kiss It Better": "Ce morceau est extrait de l’album ANTI, sorti en 2016.",
+  "Take You Down": "L’interprète de ce morceau est aussi connu pour ses talents de danseur.",
+  "Don't": "Ce morceau a révélé l’artiste au grand public et figure sur son album TRAPSOUL.",
+  "Playing Games": "Ce morceau reprend des éléments de Say My Name des Destiny’s Child.",
+  "Snooze": "Justin Bieber apparaît dans le clip de ce morceau.",
+  "C'est chelou": "Cette chanteuse est également connue pour son morceau « Tourner la page ».",
+  "Parce qu'on vient de loin": "Ce chanteur est également connu pour son morceau « Seul au monde ».",
+  "C'est trop": "Ce chanteur est également connu pour son morceau « Rossignol ».",
+  "L'olivier": "Le titre fait référence à un arbre symbolisant notamment la paix.",
+  "Jolie madame": "Ce morceau est une collaboration avec la chanteuse Ronisia.",
+  "Focus": "Cette chanteuse américaine s’est fait connaître en entretenant le mystère autour de son identité.",
+  "Get You": "Ce morceau est une collaboration avec la chanteuse Kali Uchis.",
+  "Damage": "Ce morceau reprend un sample de Making Love in the Rain, sorti en 1987.",
+  "Session 32": "Ce morceau dure moins de deux minutes et repose principalement sur une guitare acoustique.",
+  "Persian Rugs": "Le titre signifie « tapis persans » en anglais.",
+  "Exchange": "Ce morceau utilise un sample de Swing My Way de K.P. & Envyi.",
+  "Thinkin Bout You": "Ce morceau avait initialement été écrit pour la chanteuse Bridget Kelly.",
+  "Adorn": "Ce morceau a remporté le Grammy Award de la meilleure chanson R&B en 2013.",
+  "Sure Thing": "Sorti en 2010, ce morceau a connu un regain de popularité grâce à TikTok plusieurs années plus tard.",
+  "Come and See Me": "Drake participe à ce morceau et Kylie Jenner apparaît dans son clip."
+};
 const RAP_HINTS={
   "Au DD": "Le clip de ce morceau a été tourné sur la tour Eiffel.",
   "La vie qu'on mène": "Ce morceau est extrait de l’album Destin, sorti en 2019.",
@@ -78,7 +110,7 @@ function finish(_ok,timeout=false){if(!live()||s.done||!s.song)return;s.done=tru
 async function question(){if(!live())return;stop();s.done=false;s.started=false;s.hints=0;s.artistFound=false;s.titleFound=false;s.remaining=25;clock();guessInput.value="";showFound();guessInput.disabled=true;submitButton.disabled=true;hint.disabled=true;skip.disabled=true;hint.textContent="💡 Indice (−2 pts)";$("[data-h1]").classList.add("hidden");$("[data-h2]").classList.add("hidden");$("[data-help]").classList.add("hidden");const feedback=$("[data-feedback]");feedback.textContent="";const oldReveal=el.querySelector(".genre-answer-reveal");if(oldReveal){oldReveal.before(feedback);oldReveal.remove();}s.track=null;next.classList.add("hidden");play.disabled=true;play.textContent="Chargement…";$("[data-round]").textContent="Question "+(s.index+1)+" / "+s.songs.length;$("[data-score]").textContent=s.score+" / 100";s.song=s.songs[s.index];status("Recherche de l’extrait sur Deezer…");const song=s.song;try{const track=await preview(song);if(!live()||s.song!==song)return;s.track=track;audio.src=track.preview;audio.load();play.disabled=false;play.textContent="▶ Lire l’extrait";guessInput.disabled=false;submitButton.disabled=false;hint.disabled=true;skip.disabled=false;status("Extrait prêt. Lance la lecture pour démarrer les 25 secondes.","success");}catch{if(!live())return;status("Extrait indisponible. Recherche d’un autre morceau…","error");s.songs.splice(s.index,1);if(s.songs.length===0){status("Aucun extrait disponible. Réessaie plus tard.","error");next.textContent="Réessayer →";next.classList.remove("hidden");return;}if(s.index>=s.songs.length)s.index=0;question();}}
 function final(){stop();const recap=$("[data-recap]");recap.replaceChildren(...s.results.map((item,index)=>{const row=document.createElement('div');row.className='qm-song-recap-row '+(item.correct?'is-correct':'is-incorrect');const image=document.createElement('img');image.className='qm-song-recap-cover';image.alt='Pochette de '+item.title;image.loading='lazy';if(item.coverUrl)image.src=item.coverUrl;else image.hidden=true;const copy=document.createElement('span');copy.className='qm-song-recap-copy';const title=document.createElement('strong');title.textContent=item.title;const artist=document.createElement('small');artist.textContent=item.artist;copy.append(title,artist);const result=document.createElement('span');result.className='qm-song-recap-result';result.textContent=item.correct?'✓':'✕';row.append(image,copy,result);row.setAttribute('aria-label','Morceau '+(index+1)+' : '+item.title+', '+(item.correct?'bonne réponse':'mauvaise réponse'));return row;}));$("[data-game]").classList.add("hidden");$(".genre-free-hud").classList.add("hidden");$("[data-final-score]").textContent="Ton score final : "+s.score+" / 100 points.";window.QMProgress?.record($("[data-final-score]"),"free:"+g+":"+l,s.score);$("[data-final]").classList.remove("hidden");window.scrollTo(0,0);}
 $("form").onsubmit=e=>{e.preventDefault();if(!live()||s.done||!s.song||!s.started){if(!s.started)status("Lance l’extrait pour commencer.","error");return;}const guess=guessInput.value.trim();if(!guess)return;let found=false;if(!s.artistFound&&matchesPart(guess,s.song.artist)){s.artistFound=true;found=true;}if(!s.titleFound&&matchesPart(guess,s.song.title)){s.titleFound=true;found=true;}guessInput.value="";showFound();if(s.artistFound&&s.titleFound){finish(true);return;}status(found?"Bien joué ! Continue pour trouver l’autre réponse.":"Pas encore, essaie une autre réponse.",found?"success":"error");};skip.onclick=()=>finish(false,true);
-hint.onclick=()=>{if(!live()||s.done||!s.song||!s.started||s.hints>=1)return;s.hints=1;$("[data-help]").classList.remove("hidden");$("[data-h1]").textContent="Indice : "+((s.g==="rap" && RAP_HINTS[s.song.title]) || (s.titleFound?"L’artiste commence par « "+s.song.artist.charAt(0).toUpperCase()+" ».":mask(s.song.title)));$("[data-h1]").classList.remove("hidden");hint.textContent="💡 Indice utilisé (−2 pts)";hint.disabled=true;};
+hint.onclick=()=>{if(!live()||s.done||!s.song||!s.started||s.hints>=1)return;s.hints=1;$("[data-help]").classList.remove("hidden");$("[data-h1]").textContent="Indice : "+((s.g==="rap" && RAP_HINTS[s.song.title]) || (s.g==="rnb" && RNB_HINTS[s.song.title]) || (s.titleFound?"L’artiste commence par « "+s.song.artist.charAt(0).toUpperCase()+" ».":mask(s.song.title)));$("[data-h1]").classList.remove("hidden");hint.textContent="💡 Indice utilisé (−2 pts)";hint.disabled=true;};
 play.onclick=async()=>{if(s.done||play.disabled)return;if(!audio.paused){audio.pause();return;}try{await audio.play();startTimer();play.textContent="⏸ Pause";}catch{status("Impossible de lire cet extrait. Réessaie.","error");}};
 audio.onpause=()=>{if(live()&&!s.done)play.textContent="▶ Lire l’extrait";};
 audio.onended=()=>{if(live()&&!s.done)play.textContent="▶ Réécouter l’extrait";};
