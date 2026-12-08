@@ -1,6 +1,38 @@
 (() => {
 "use strict";
 const BANK=window.QuizzmuGenreFreeTracks||{};
+const RAP_HINTS={
+  "Au DD": "Le clip de ce morceau a été tourné sur la tour Eiffel.",
+  "La vie qu'on mène": "Ce morceau est extrait de l’album Destin, sorti en 2019.",
+  "HAINE&SEX": "L’artiste est l’une des figures majeures de la drill française.",
+  "Bolide allemand": "Le titre fait référence à une voiture de sport.",
+  "Réseaux": "Cet artiste a popularisé le mot « charo » dans le rap français.",
+  "God's Plan": "Dans le clip, ce rappeur canadien distribue près d’un million de dollars dans la rue.",
+  "SICKO MODE": "Drake participe à ce morceau, connu pour ses changements d’instrumentale.",
+  "WAP": "Ce morceau est une collaboration entre deux rappeuses américaines.",
+  "Not Like Us": "Ce morceau est né d’un clash avec Drake.",
+  "Empire State of Mind": "En collaboration avec Alicia Keys, ce morceau rend hommage à New York.",
+  "Macarena": "Le titre porte le nom d’une danse devenue mondialement célèbre dans les années 1990.",
+  "Champs-Élysées": "Le titre fait référence à une célèbre avenue parisienne.",
+  "On verra": "Ce morceau est extrait de son premier album solo, Feu.",
+  "92i Veyron": "C’est l’un des morceaux les plus connus de ce rappeur du 92.",
+  "Wati by Night": "Gims et Black M faisaient partie du groupe à l’origine de ce morceau.",
+  "Bodak Yellow": "Ce morceau s’inspire du flow du rappeur Kodak Black.",
+  "Mask Off": "Ce morceau est reconnaissable grâce à sa célèbre mélodie de flûte.",
+  "Praise The Lord (Da Shine)": "Ce morceau est une collaboration avec le rappeur britannique Skepta.",
+  "Super Bass": "Ce morceau a été popularisé notamment par Taylor Swift, qui l’avait rappé en interview.",
+  "In Da Club": "Ce morceau d’un rappeur américain est souvent joué lors des anniversaires.",
+  "Étoile": "Le titre désigne un astre visible dans le ciel.",
+  "Uranus": "Le titre fait référence à la septième planète du système solaire.",
+  "Kietu": "Le titre est une question écrite en langage phonétique.",
+  "Binks to Binks 6": "Ce morceau fait partie d’une célèbre série de freestyles numérotés d’un rappeur français.",
+  "Interlude": "Le titre désigne généralement une transition entre deux morceaux d’un album.",
+  "Tuscan Leather": "Le titre est inspiré du nom d’un parfum de Tom Ford.",
+  "Maria I'm Drunk": "Justin Bieber et Young Thug participent à ce morceau.",
+  "FEAR.": "Dans ce morceau, le rappeur évoque ses peurs à 7, 17 et 27 ans.",
+  "Codeine Crazy": "Ce morceau clôture la mixtape Monster, sortie en 2014.",
+  "Saint Pablo": "Ce morceau a été ajouté à l’album The Life of Pablo après sa sortie initiale."
+};
 const genres={rap:"Rap",rnb:"R&B",afro:"Afro",variete:"Variété française"};
 let state=null,bypass=false,version=0;
 const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
@@ -46,7 +78,7 @@ function finish(_ok,timeout=false){if(!live()||s.done||!s.song)return;s.done=tru
 async function question(){if(!live())return;stop();s.done=false;s.started=false;s.hints=0;s.artistFound=false;s.titleFound=false;s.remaining=25;clock();guessInput.value="";showFound();guessInput.disabled=true;submitButton.disabled=true;hint.disabled=true;skip.disabled=true;hint.textContent="💡 Indice (−2 pts)";$("[data-h1]").classList.add("hidden");$("[data-h2]").classList.add("hidden");$("[data-help]").classList.add("hidden");const feedback=$("[data-feedback]");feedback.textContent="";const oldReveal=el.querySelector(".genre-answer-reveal");if(oldReveal){oldReveal.before(feedback);oldReveal.remove();}s.track=null;next.classList.add("hidden");play.disabled=true;play.textContent="Chargement…";$("[data-round]").textContent="Question "+(s.index+1)+" / "+s.songs.length;$("[data-score]").textContent=s.score+" / 100";s.song=s.songs[s.index];status("Recherche de l’extrait sur Deezer…");const song=s.song;try{const track=await preview(song);if(!live()||s.song!==song)return;s.track=track;audio.src=track.preview;audio.load();play.disabled=false;play.textContent="▶ Lire l’extrait";guessInput.disabled=false;submitButton.disabled=false;hint.disabled=true;skip.disabled=false;status("Extrait prêt. Lance la lecture pour démarrer les 25 secondes.","success");}catch{if(!live())return;status("Extrait indisponible. Recherche d’un autre morceau…","error");s.songs.splice(s.index,1);if(s.songs.length===0){status("Aucun extrait disponible. Réessaie plus tard.","error");next.textContent="Réessayer →";next.classList.remove("hidden");return;}if(s.index>=s.songs.length)s.index=0;question();}}
 function final(){stop();const recap=$("[data-recap]");recap.replaceChildren(...s.results.map((item,index)=>{const row=document.createElement('div');row.className='qm-song-recap-row '+(item.correct?'is-correct':'is-incorrect');const image=document.createElement('img');image.className='qm-song-recap-cover';image.alt='Pochette de '+item.title;image.loading='lazy';if(item.coverUrl)image.src=item.coverUrl;else image.hidden=true;const copy=document.createElement('span');copy.className='qm-song-recap-copy';const title=document.createElement('strong');title.textContent=item.title;const artist=document.createElement('small');artist.textContent=item.artist;copy.append(title,artist);const result=document.createElement('span');result.className='qm-song-recap-result';result.textContent=item.correct?'✓':'✕';row.append(image,copy,result);row.setAttribute('aria-label','Morceau '+(index+1)+' : '+item.title+', '+(item.correct?'bonne réponse':'mauvaise réponse'));return row;}));$("[data-game]").classList.add("hidden");$(".genre-free-hud").classList.add("hidden");$("[data-final-score]").textContent="Ton score final : "+s.score+" / 100 points.";window.QMProgress?.record($("[data-final-score]"),"free:"+g+":"+l,s.score);$("[data-final]").classList.remove("hidden");window.scrollTo(0,0);}
 $("form").onsubmit=e=>{e.preventDefault();if(!live()||s.done||!s.song||!s.started){if(!s.started)status("Lance l’extrait pour commencer.","error");return;}const guess=guessInput.value.trim();if(!guess)return;let found=false;if(!s.artistFound&&matchesPart(guess,s.song.artist)){s.artistFound=true;found=true;}if(!s.titleFound&&matchesPart(guess,s.song.title)){s.titleFound=true;found=true;}guessInput.value="";showFound();if(s.artistFound&&s.titleFound){finish(true);return;}status(found?"Bien joué ! Continue pour trouver l’autre réponse.":"Pas encore, essaie une autre réponse.",found?"success":"error");};skip.onclick=()=>finish(false,true);
-hint.onclick=()=>{if(!live()||s.done||!s.song||!s.started||s.hints>=1)return;s.hints=1;$("[data-help]").classList.remove("hidden");$("[data-h1]").textContent="Indice : "+(s.titleFound?"L’artiste commence par « "+s.song.artist.charAt(0).toUpperCase()+" ».":mask(s.song.title));$("[data-h1]").classList.remove("hidden");hint.textContent="💡 Indice utilisé (−2 pts)";hint.disabled=true;};
+hint.onclick=()=>{if(!live()||s.done||!s.song||!s.started||s.hints>=1)return;s.hints=1;$("[data-help]").classList.remove("hidden");$("[data-h1]").textContent="Indice : "+((s.g==="rap" && RAP_HINTS[s.song.title]) || (s.titleFound?"L’artiste commence par « "+s.song.artist.charAt(0).toUpperCase()+" ».":mask(s.song.title)));$("[data-h1]").classList.remove("hidden");hint.textContent="💡 Indice utilisé (−2 pts)";hint.disabled=true;};
 play.onclick=async()=>{if(s.done||play.disabled)return;if(!audio.paused){audio.pause();return;}try{await audio.play();startTimer();play.textContent="⏸ Pause";}catch{status("Impossible de lire cet extrait. Réessaie.","error");}};
 audio.onpause=()=>{if(live()&&!s.done)play.textContent="▶ Lire l’extrait";};
 audio.onended=()=>{if(live()&&!s.done)play.textContent="▶ Réécouter l’extrait";};
