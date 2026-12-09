@@ -133,13 +133,11 @@
 #startScreen > .panel-content .genre-picker [data-genre=pop]{grid-column:4 / span 2;}
 @media(max-width:560px){#startScreen > .panel-content .genre-picker:has([data-genre=pop]){gap:8px;}#startScreen > .panel-content .genre-picker .genre-btn{font-size:.82rem;padding:10px 5px;}}
 </style>
-<style id="qm-cardless-preview">
-#modeSelection .mode-card,#modeSelection .mode-card:hover{background:transparent!important;border-color:transparent!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;}
-#modeSelection .mode-card:focus-visible{outline:2px solid #bd69ff;outline-offset:4px;}
-#modeSelection .qm-mode-art{border-radius:0!important;mask-image:radial-gradient(ellipse at 60% 38%,#000 12%,#000d 38%,transparent 74%)!important;-webkit-mask-image:radial-gradient(ellipse at 60% 38%,#000 12%,#000d 38%,transparent 74%)!important;}
-#modeSelection .artist-mode .qm-mode-art{background:transparent!important;}
-#modeSelection .questions-mode .qm-mode-art::after,#modeSelection .artist-mode .qm-mode-art::after{background:linear-gradient(180deg,#30144822 0%,#10091922 35%,#100919b0 75%,transparent 100%)!important;}
-#modeSelection .mode-card-copy,#modeSelection .qm-mode-play{z-index:1;}
+<style id="qm-soft-edges">
+#modeSelection .mode-card,#modeSelection .mode-card:hover{border-color:transparent!important;box-shadow:none!important;border-radius:20px!important;background:transparent!important;overflow:hidden!important;}
+#modeSelection .qm-mode-art{border-radius:20px!important;mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent),linear-gradient(to bottom,transparent,#000 12%,#000 76%,transparent)!important;mask-composite:intersect!important;-webkit-mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent),linear-gradient(to bottom,transparent,#000 12%,#000 76%,transparent)!important;-webkit-mask-composite:source-in!important;}
+#modeSelection .mode-card{background:radial-gradient(ellipse at center,#170d25 20%,transparent 75%)!important;}
+#modeSelection .mode-card:focus-visible{outline:2px solid #bd69ff;}
 </style>
 </head>
   <body>
