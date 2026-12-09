@@ -23,7 +23,7 @@
   const genreMode = document.querySelector('[data-open-mode="questions"]');
   if (genreMode) {
     genreMode.querySelector("strong").textContent = "Blind Test par genre";
-    genreMode.querySelector(".mode-card-copy > span:last-child").textContent = "Choisis ton genre musical et devine les morceaux avant la fin du chrono.";
+    genreMode.querySelector(".mode-card-copy > span:last-child").textContent = "Plonge dans ton genre musical préféré et reconnais les morceaux à l’oreille.";
   }
   const genreTab = tabs.find((tab) => tab.dataset.mode === "questions");
   if (genreTab) genreTab.textContent = "Blind Test par genre";
