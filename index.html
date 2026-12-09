@@ -189,7 +189,7 @@
         <section id="startScreen" class="panel hero-panel quiz-view">
           <div class="panel-content">
             <button class="artist-back-button mode-directory-back" style="display: none;" type="button">← Retour</button>
-            <div class="hero-intro"><span class="badge glow">PRÊT·E À JOUER ?</span><h2>Blind Test par genre</h2><p>Choisis ton genre musical pour commencer.</p></div>
+            <div class="hero-intro"><h2>Blind Test par genre</h2><p>Choisis ton genre musical pour commencer.</p></div>
             <div class="settings-block"><div class="genre-picker" aria-label="Choisir un genre de musique">
               <button class="genre-btn active" type="button" data-genre="rap">🎤 Rap</button>
               <button class="genre-btn" type="button" data-genre="rnb">🎵 R&amp;B</button>
@@ -199,7 +199,7 @@
             </div></div>
           </div>
         </section>
-        <section id="artistStartScreen" class="panel artist-view hidden" aria-labelledby="artistTitle"><div class="panel-content artist-intro"><button class="artist-back-button mode-directory-back" style="display: none;" type="button">← Retour</button><h2 id="artistTitle">Spécial Artiste</h2><p class="artist-directory-intro">Connais-tu vraiment tes artistes préférés ? De leurs plus grands hits aux anecdotes sur leur parcours, relève le défi en 10 questions !</p>
+        <section id="artistStartScreen" class="panel artist-view hidden" aria-labelledby="artistTitle"><div class="panel-content artist-intro"><button class="artist-back-button mode-directory-back" style="display: none;" type="button">← Retour</button><h2 id="artistTitle">Spécial Artiste</h2><p class="artist-directory-intro">De leurs plus grands hits aux anecdotes sur leur parcours, relève le défi en 10 questions !</p>
         <div class="artist-cards">
           <article class="artist-card" aria-labelledby="beyonceCardTitle"><div class="artist-card-copy"><p class="eyebrow">QUIZ ARTISTE · 10 QUESTIONS</p><h3 id="beyonceCardTitle">Beyoncé</h3><p>6 blind tests et 4 questions de culture musicale.</p></div><button id="startBeyonceButton" class="primary-btn artist-start-button" type="button">Jouer le quiz Beyoncé</button></article>
           <article class="artist-card" aria-labelledby="michaelCardTitle"><div class="artist-card-copy"><p class="eyebrow">QUIZ ARTISTE · 10 QUESTIONS</p><h3 id="michaelCardTitle">Michael Jackson</h3><p>6 blind tests et 4 questions de culture musicale.</p></div><button id="startMichaelButton" class="primary-btn artist-start-button" type="button">Jouer le quiz Michael Jackson</button></article>
@@ -367,7 +367,7 @@ record(el,key,score){ /* Records désactivés. */ }
   const cards = directory?.querySelector(".artist-cards");
   if (!cards) return;
   const intro = directory.querySelector(".artist-directory-intro");
-  const description = "Connais-tu vraiment tes artistes préférés ? De leurs plus grands hits aux anecdotes sur leur parcours, relève le défi en 10 questions !";
+  const description = "De leurs plus grands hits aux anecdotes sur leur parcours, relève le défi en 10 questions !";
   const seen = new WeakSet();
   let sequence = 0;
   function portrait(name, image) {
