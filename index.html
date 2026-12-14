@@ -493,7 +493,8 @@ record(el,key,score){ /* Records désactivés. */ }
 #appShell :is(.rap-skip-button,.rnb-skip-button,.afro-skip-button,.variete-skip-button,.pop-skip-button) { margin-left:0!important; }
 #appShell :is(.rap-choice,.rnb-choice,.afro-choice,.variete-choice,.pop-choice) { text-align:left; }
 .qm-ready-hidden { display:none!important; }
-#appShell :is(.artist-play-button).qm-audio-icon { width:64px!important; min-width:64px!important; min-height:54px; padding:10px!important; font-size:1.35rem; }
+#appShell #artistAudioArea { margin:20px 0!important; text-align:center; }
+#appShell .artist-play-button { box-sizing:border-box; width:250px!important; min-width:min(250px,100%)!important; max-width:100%!important; min-height:52px; }
 /* Un seul bloc question + extrait pour les blind tests. */
 .artist-question-card > .qm-merged-audio { border:0!important; background:none!important; box-shadow:none!important; padding:0!important; margin:12px 0 0!important; width:100%; min-height:0; gap:8px; }
 .artist-question-card > .qm-merged-audio[hidden] { display:none!important; }
@@ -504,24 +505,8 @@ record(el,key,score){ /* Records désactivés. */ }
     document.querySelectorAll('#appShell :is(.rap-play-area,.rnb-play-area,.afro-play-area,.variete-play-area,.pop-play-area) .feedback').forEach(status => {
       status.classList.toggle('qm-ready-hidden', /^Extrait charg[ée][.!]?\s*Écoute puis/i.test(status.textContent.trim()));
     });
-    document.querySelectorAll('#appShell :is(#artistAudioArea)').forEach(player => {
-      const question = player.previousElementSibling;
-      if (!question?.matches('.artist-question-card')) return;
-      player.classList.add('qm-merged-audio');
-      question.append(player);
-    });
-    document.querySelectorAll('#appShell :is(.artist-play-button)').forEach(button => {
-      const label = button.textContent.trim();
-      if (/^[▶⏸]\s+/.test(label)) {
-        button.setAttribute('aria-label', label.slice(1).trim());
-        button.title = label.slice(1).trim();
-        button.classList.add('qm-audio-icon');
-        button.textContent = label[0];
-      } else if (label !== '▶' && label !== '⏸') {
-        button.classList.remove('qm-audio-icon');
-        button.removeAttribute('aria-label');
-        button.removeAttribute('title');
-      }
+    document.querySelectorAll('#artistAudioArea .feedback').forEach(status => {
+      status.classList.toggle('qm-ready-hidden', /^Extrait charg[ée][.!]?\s*Écoute puis/i.test(status.textContent.trim()));
     });
     document.querySelectorAll('.game-header > .badge.glow').forEach(badge => {
       const header = badge.parentElement;
