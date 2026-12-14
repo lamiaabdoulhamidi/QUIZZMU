@@ -597,7 +597,7 @@
       audio.load();
       audioButton.disabled = false;
       audioButton.textContent = "▶ Lire l’extrait";
-      setStatus("Extrait chargé. Écoute puis choisis une réponse.", "success");
+      setStatus("");
     } catch (error) {
       if (version !== requestVersion) return;
       if (retryWithFallback(question, version, error)) return;
