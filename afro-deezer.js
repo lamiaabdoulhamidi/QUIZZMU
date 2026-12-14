@@ -101,13 +101,13 @@
       <button type="button" class="difficulty-btn" data-afro-level="difficile" aria-pressed="false">Difficile</button>
     </div>
     <div id="afroPlayArea" class="afro-play-area hidden">
-      <div class="game-header"><span id="afroRoundBadge" class="round-badge">Question 1 / 10</span><span id="afroScoreBadge" class="score-badge">Score : 0 / 100</span></div>
+      <div class="game-header"><span class="badge glow">AFRO</span><span id="afroRoundBadge" class="round-badge">Question 1 / 10</span><span id="afroScoreBadge" class="score-badge">Score : 0 / 100</span></div>
       <p id="afroDeezerStatus" class="feedback afro-deezer-status" role="status" aria-live="polite">Recherche du morceau et de son extrait via Deezer…</p>
+      <div class="hint-card artist-question-card"><p class="hint-label">QUESTION</p><h3>Quel est le titre du morceau ?</h3></div>
       <div class="afro-audio-card">
         <p class="hint-label">ÉCOUTE L’EXTRAIT</p>
         <button id="afroPlayAudio" class="primary-btn afro-audio-button" type="button" disabled>Chargement de l’extrait…</button>
       </div>
-      <p class="afro-answer-prompt">Quel est le titre de ce morceau ?</p>
       <div id="afroChoices" class="afro-choices" role="group" aria-label="Propositions de titres et artistes"></div>
       <p id="afroAnswerFeedback" class="feedback afro-answer-feedback" aria-live="polite"></p>
       <button id="afroNextButton" class="primary-btn quizzmu-next-question" type="button" hidden>Question suivante →</button>

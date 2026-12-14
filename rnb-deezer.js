@@ -100,13 +100,13 @@
       <button type="button" class="difficulty-btn" data-rnb-level="difficile" aria-pressed="false">Difficile</button>
     </div>
     <div id="rnbPlayArea" class="rnb-play-area hidden">
-      <div class="game-header"><span id="rnbRoundBadge" class="round-badge">Question 1 / 10</span><span id="rnbScoreBadge" class="score-badge">Score : 0 / 100</span></div>
+      <div class="game-header"><span class="badge glow">R&amp;B</span><span id="rnbRoundBadge" class="round-badge">Question 1 / 10</span><span id="rnbScoreBadge" class="score-badge">Score : 0 / 100</span></div>
       <p id="rnbDeezerStatus" class="feedback rnb-deezer-status" role="status" aria-live="polite">Recherche du morceau et de son extrait via Deezer…</p>
+      <div class="hint-card artist-question-card"><p class="hint-label">QUESTION</p><h3>Quel est le titre du morceau ?</h3></div>
       <div class="rnb-audio-card">
         <p class="hint-label">ÉCOUTE L’EXTRAIT</p>
         <button id="rnbPlayAudio" class="primary-btn rnb-audio-button" type="button" disabled>Chargement de l’extrait…</button>
       </div>
-      <p class="rnb-answer-prompt">Quel est le titre de ce morceau ?</p>
       <div id="rnbChoices" class="rnb-choices" role="group" aria-label="Propositions de titres et artistes"></div>
       <p id="rnbAnswerFeedback" class="feedback rnb-answer-feedback" aria-live="polite"></p>
       <button id="rnbNextButton" class="primary-btn quizzmu-next-question" type="button" hidden>Question suivante →</button>

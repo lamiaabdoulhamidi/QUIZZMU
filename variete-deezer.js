@@ -98,13 +98,13 @@
       <button type="button" class="difficulty-btn" data-variete-level="difficile" aria-pressed="false">Difficile</button>
     </div>
     <div id="varietePlayArea" class="variete-play-area hidden">
-      <div class="game-header"><span id="varieteRoundBadge" class="round-badge">Question 1 / 10</span><span id="varieteScoreBadge" class="score-badge">Score : 0 / 100</span></div>
+      <div class="game-header"><span class="badge glow">VARIÉTÉ FRANÇAISE</span><span id="varieteRoundBadge" class="round-badge">Question 1 / 10</span><span id="varieteScoreBadge" class="score-badge">Score : 0 / 100</span></div>
       <p id="varieteDeezerStatus" class="feedback variete-deezer-status" role="status" aria-live="polite">Recherche du morceau et de son extrait via Deezer…</p>
+      <div class="hint-card artist-question-card"><p class="hint-label">QUESTION</p><h3>Quel est le titre du morceau ?</h3></div>
       <div class="variete-audio-card">
         <p class="hint-label">ÉCOUTE L’EXTRAIT</p>
         <button id="varietePlayAudio" class="primary-btn variete-audio-button" type="button" disabled>Chargement de l’extrait…</button>
       </div>
-      <p class="variete-answer-prompt">Quel est le titre de ce morceau ?</p>
       <div id="varieteChoices" class="variete-choices" role="group" aria-label="Propositions de titres et artistes"></div>
       <p id="varieteAnswerFeedback" class="feedback variete-answer-feedback" aria-live="polite"></p>
       <button id="varieteNextButton" class="primary-btn quizzmu-next-question" type="button" hidden>Question suivante →</button>

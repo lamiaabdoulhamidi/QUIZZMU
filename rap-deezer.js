@@ -100,13 +100,13 @@
       <button type="button" class="difficulty-btn" data-rap-level="difficile" aria-pressed="false">Difficile</button>
     </div>
     <div id="rapPlayArea" class="rap-play-area hidden">
-      <div class="game-header"><span id="rapRoundBadge" class="round-badge">Question 1 / 10</span><span id="rapScoreBadge" class="score-badge">Score : 0 / 100</span></div>
+      <div class="game-header"><span class="badge glow">RAP</span><span id="rapRoundBadge" class="round-badge">Question 1 / 10</span><span id="rapScoreBadge" class="score-badge">Score : 0 / 100</span></div>
       <p id="rapDeezerStatus" class="feedback rap-deezer-status" role="status" aria-live="polite">Recherche du morceau et de son extrait via Deezer…</p>
+      <div class="hint-card artist-question-card"><p class="hint-label">QUESTION</p><h3>Quel est le titre du morceau ?</h3></div>
       <div class="rap-audio-card">
         <p class="hint-label">ÉCOUTE L’EXTRAIT</p>
         <button id="rapPlayAudio" class="primary-btn rap-audio-button" type="button" disabled>Chargement de l’extrait…</button>
       </div>
-      <p class="rap-answer-prompt">Quel est le titre de ce morceau ?</p>
       <div id="rapChoices" class="rap-choices" role="group" aria-label="Propositions de titres et artistes"></div>
       <p id="rapAnswerFeedback" class="feedback rap-answer-feedback" aria-live="polite"></p>
       <button id="rapNextButton" class="primary-btn quizzmu-next-question" type="button" hidden>Question suivante →</button>

@@ -367,13 +367,13 @@
       <button type="button" class="difficulty-btn" data-pop-level="difficile" aria-pressed="false">Difficile</button>
     </div>
     <div id="popPlayArea" class="pop-play-area hidden">
-      <div class="game-header"><span id="popRoundBadge" class="round-badge">Question 1 / 10</span><span id="popScoreBadge" class="score-badge">Score : 0 / 100</span></div>
+      <div class="game-header"><span class="badge glow">POP</span><span id="popRoundBadge" class="round-badge">Question 1 / 10</span><span id="popScoreBadge" class="score-badge">Score : 0 / 100</span></div>
       <p id="popDeezerStatus" class="feedback pop-deezer-status" role="status" aria-live="polite">Recherche du morceau et de son extrait via Deezer…</p>
+      <div class="hint-card artist-question-card"><p class="hint-label">QUESTION</p><h3>Quel est le titre du morceau ?</h3></div>
       <div class="pop-audio-card">
         <p class="hint-label">ÉCOUTE L’EXTRAIT</p>
         <button id="popPlayAudio" class="primary-btn pop-audio-button" type="button" disabled>Chargement de l’extrait…</button>
       </div>
-      <p class="pop-answer-prompt">Quel est le titre de ce morceau ?</p>
       <div id="popChoices" class="pop-choices" role="group" aria-label="Propositions de titres et artistes"></div>
       <p id="popAnswerFeedback" class="feedback pop-answer-feedback" aria-live="polite"></p>
       <button id="popNextButton" class="primary-btn quizzmu-next-question" type="button" hidden>Question suivante →</button>
