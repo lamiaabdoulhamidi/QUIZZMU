@@ -467,5 +467,31 @@ record(el,key,score){ /* Records désactivés. */ }
   },5000);
 })();
 </script>
+<style id="genre-hud-alignment">
+.qm-genre-eyebrow { margin: 0 0 10px; }
+</style>
+<script>
+(() => {
+  function alignGenres() {
+    document.querySelectorAll('.game-header > .badge.glow').forEach(badge => {
+      const header = badge.parentElement;
+      const track = header.nextElementSibling;
+      if (!track?.classList.contains('quizzmu-timer-track')) return;
+      if (!/^(RAP|R&B|AFRO|VARIÉTÉ FRANÇAISE|POP)$/i.test(badge.textContent.trim())) return;
+      badge.className = 'eyebrow qm-genre-eyebrow';
+      track.after(badge);
+    });
+    document.querySelectorAll('.genre-free-hud-left > .genre-free-tag').forEach(badge => {
+      const hud = badge.closest('.genre-free-hud');
+      const game = hud?.nextElementSibling;
+      if (!game?.matches('.genre-free-game')) return;
+      badge.className = 'eyebrow qm-genre-eyebrow';
+      game.prepend(badge);
+    });
+  }
+  new MutationObserver(alignGenres).observe(document.body,{childList:true,subtree:true});
+  alignGenres();
+})();
+</script>
 </body>
 </html>
