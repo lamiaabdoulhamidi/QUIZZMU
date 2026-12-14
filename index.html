@@ -469,6 +469,10 @@ record(el,key,score){ /* Records désactivés. */ }
 </script>
 <style id="genre-hud-alignment">
 .qm-genre-eyebrow { margin: 0 0 10px; }
+.genre-free-game > .qm-genre-eyebrow { text-align:left; align-self:stretch; width:100%; margin:0 0 10px; }
+.genre-free-game > .artist-question-card { margin-bottom:0; }
+.genre-free-game .artist-question-card > .genre-free-listen { border:0!important; background:none!important; box-shadow:none!important; margin:16px 0 0!important; padding:0!important; width:100%; }
+
 </style>
 <script>
 (() => {
@@ -487,6 +491,9 @@ record(el,key,score){ /* Records désactivés. */ }
       if (!game?.matches('.genre-free-game')) return;
       badge.className = 'eyebrow qm-genre-eyebrow';
       game.prepend(badge);
+      const question = game.querySelector('.artist-question-card');
+      const listen = game.querySelector('.genre-free-listen');
+      if (question && listen) question.append(listen);
     });
   }
   new MutationObserver(alignGenres).observe(document.body,{childList:true,subtree:true});
