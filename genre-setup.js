@@ -25,7 +25,7 @@
     element.className = "genre-setup";
     element.innerHTML = `
       <h2>Prépare ta partie</h2>
-      <p>Blind test ${labels[genre]} · Choisis ton niveau et ton mode de réponse.</p>
+      <p>Blind test ${labels[genre]}</p>
       <div class="genre-setup-field">
         <h3>Ton niveau</h3>
         <div class="genre-setup-levels" role="group" aria-label="Choisir le niveau">
