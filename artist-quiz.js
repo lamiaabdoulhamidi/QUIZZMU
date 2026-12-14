@@ -250,7 +250,7 @@
     currentTrack = null;
     roundBadge.textContent = `Question ${currentIndex + 1} / ${questions.length}`;
     scoreBadge.textContent = `Score : ${score} / 100`;
-    questionType.textContent = question.type === "blindtest" ? `Blind test · ${artist.name}` : `Culture musicale · ${artist.name}`;
+    questionType.textContent = artist.name;
     prompt.textContent = question.prompt || "Quel est le titre du morceau ?";
     audioArea.hidden = question.type !== "blindtest";
     QuizzmuReactions.clear(revealElement);
@@ -279,7 +279,7 @@
       audio.load();
       playButton.disabled = false;
       playButton.textContent = "▶ Lire l’extrait";
-      setStatus("Extrait chargé. Écoute puis choisis une réponse.", "success");
+      setStatus("");
     } catch (error) {
       if (version !== requestVersion) return;
       playButton.disabled = true;
