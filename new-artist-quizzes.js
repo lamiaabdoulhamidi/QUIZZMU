@@ -785,7 +785,7 @@
       stopAudio();
       game.querySelector("[data-round]").textContent = `Question ${currentIndex + 1} / ${runQuestions.length}`;
       game.querySelector("[data-score]").textContent = `Score : ${score} / 100`;
-      game.querySelector("[data-type]").textContent = question.type === "blindtest" ? `Blind test · ${artist.name}` : `Culture musicale · ${artist.name}`;
+      game.querySelector("[data-type]").textContent = artist.name;
       game.querySelector("[data-prompt]").textContent = question.prompt || "Quel est le titre du morceau ?";
       game.querySelector("[data-audio-area]").hidden = question.type !== "blindtest";
       reveal.hidden = true;
@@ -811,7 +811,7 @@
         audio.load();
         playButton.disabled = false;
         playButton.textContent = "▶ Lire l’extrait";
-        setStatus("Extrait chargé. Écoute puis choisis une réponse.", "success");
+        setStatus("");
       } catch (error) {
         if (version !== requestVersion || !inQuiz) return;
         playButton.textContent = "Extrait indisponible";
