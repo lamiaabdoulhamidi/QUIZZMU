@@ -160,7 +160,7 @@
     stopAudio();
     game.querySelector("[data-round]").textContent = `Question ${currentIndex + 1} / ${questions.length}`;
     game.querySelector("[data-score]").textContent = `Score : ${score} / 100`;
-    game.querySelector("[data-type]").textContent = question.type === "blindtest" ? `Blind test · ${ARTIST}` : `Culture musicale · ${ARTIST}`;
+    game.querySelector("[data-type]").textContent = ARTIST;
     game.querySelector("[data-prompt]").textContent = question.prompt || "Quel est le titre du morceau ?";
     game.querySelector("[data-audio-area]").hidden = question.type !== "blindtest";
     reveal.hidden = true;
@@ -186,7 +186,7 @@
       audio.load();
       playButton.disabled = false;
       playButton.textContent = "▶ Lire l’extrait";
-      setStatus("Extrait chargé. Écoute puis choisis une réponse.", "success");
+      setStatus("");
     } catch (error) {
       if (version !== requestVersion || !inRihannaQuiz) return;
       playButton.textContent = "Extrait indisponible";
